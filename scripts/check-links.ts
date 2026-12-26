@@ -7,7 +7,6 @@
  * import each other by relative path, not with "@/". Only "import type" may use
  * "@/", because Node removes those lines.
  */
-import { appendFileSync, writeFileSync } from "node:fs";
 import { DRINKS, getVisibleDrinks, type BobaDrink } from "../lib/drinks.ts";
 
 const TIMEOUT_MS = 15_000;
@@ -131,17 +130,7 @@ export function formatReport(results: (Link & CheckResult)[]): string {
 }
 
 async function main() {
-  const results = await checkLinks(collectLinks(DRINKS));
-  const report = formatReport(results);
-  console.log(report);
-
-  // For automated runs: GitHub Actions sets GITHUB_OUTPUT itself.
-  const { REPORT_FILE, GITHUB_OUTPUT } = process.env;
-  if (REPORT_FILE) writeFileSync(REPORT_FILE, report);
-  if (GITHUB_OUTPUT) {
-    const hasBroken = results.some(({ status }) => status === "broken");
-    appendFileSync(GITHUB_OUTPUT, `broken=${hasBroken}\n`);
-  }
+  console.log(formatReport(await checkLinks(collectLinks(DRINKS))));
 }
 
 if (import.meta.main) await main();

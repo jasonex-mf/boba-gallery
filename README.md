@@ -70,7 +70,4 @@ shown in the gallery and lists two kinds of problem:
 - **Could not check:** the website blocked the check, had an error or didn't
   answer. Open the link yourself. If it works, there is nothing to fix.
 
-GitHub also runs this check every Monday. If any links are broken, it opens or
-updates an issue called "Broken menu links", and closes it once a later check
-finds none. To run it sooner, open the repository's Actions tab, choose "Check
-menu links", and select "Run workflow".
+Nothing runs this for you, so it's worth running whenever you update a menu.
