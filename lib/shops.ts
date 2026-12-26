@@ -7,7 +7,8 @@ interface ShopRecord {
   website: string;
   /**
    * Date (YYYY-MM-DD) someone last checked the drinks against the shop's US
-   * menu. Leave it out until that has really happened.
+   * menu. Never guess it: leave it out until that has really happened. The
+   * tests fail until every shop has one, so unchecked menus aren't published.
    */
   lastVerified?: string;
 }

@@ -47,11 +47,20 @@ export function writeFilters(
   return next;
 }
 
+/** Ignores case, extra spaces and the curly apostrophes phones type. */
+function normalizeText(text: string): string {
+  return text
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, " ")
+    .replace(/[\u2018\u2019]/g, "'");
+}
+
 export function applyFilters(
   drinks: BobaDrink[],
   { category, shop, query }: Filters
 ): BobaDrink[] {
-  const normalizedQuery = query.trim().toLowerCase();
+  const normalizedQuery = normalizeText(query);
 
   return drinks.filter((drink) => {
     if (category !== "All" && !drink.categories.includes(category)) {
@@ -60,15 +69,13 @@ export function applyFilters(
     if (shop !== "All" && drink.shopSlug !== shop) {
       return false;
     }
-    return [
+    const searchableText = [
       drink.name,
       drink.description,
       getShop(drink.shopSlug).name,
       ...drink.ingredients,
       ...drink.tags,
-    ]
-      .join(" ")
-      .toLowerCase()
-      .includes(normalizedQuery);
+    ].join(" ");
+    return normalizeText(searchableText).includes(normalizedQuery);
   });
 }

@@ -103,6 +103,25 @@ describe("applyFilters", () => {
     expect(idsFor({ query: "molly" })).toEqual(["b", "c"]);
   });
 
+  test("search ignores extra spaces between words", () => {
+    const slush = drink({ id: "slush", name: "Taro Slush" });
+
+    expect(
+      applyFilters([slush], { ...DEFAULT_FILTERS, query: "taro  slush" })
+    ).toEqual([slush]);
+  });
+
+  test("search treats curly and straight apostrophes the same", () => {
+    const straight = drink({ id: "straight", name: "Earl Grey with 3 J's" });
+    const curly = drink({ id: "curly", name: "Earl Grey with 3 J\u2019s" });
+
+    for (const query of ["3 j's", "3 j\u2019s"]) {
+      expect(
+        applyFilters([straight, curly], { ...DEFAULT_FILTERS, query })
+      ).toEqual([straight, curly]);
+    }
+  });
+
   test("combines all filters", () => {
     expect(
       idsFor({ category: "Matcha", shop: "molly-tea", query: "drink" })

@@ -50,6 +50,12 @@ describe("collectLinks", () => {
     ]);
   });
 
+  test("names a drink once when its photo and menu share an address", () => {
+    const links = collectLinks([drink({ name: "A", imageUrl: url })]);
+
+    expect(links).toEqual([{ url, drinks: ["A"] }]);
+  });
+
   test("skips missing photos and discontinued drinks", () => {
     const links = collectLinks([
       drink({ name: "No photo", imageUrl: "" }),
@@ -81,6 +87,18 @@ describe("checkLink", () => {
       "HEAD",
       "GET",
     ]);
+  });
+
+  test("tries GET when the HEAD connection is dropped", async () => {
+    const fetchStub = vi
+      .fn<typeof fetch>()
+      .mockRejectedValueOnce(new TypeError("fetch failed"))
+      .mockResolvedValueOnce(new Response(null, { status: 404 }));
+
+    expect(await checkLink(url, fetchStub)).toEqual({
+      status: "broken",
+      detail: "HTTP 404",
+    });
   });
 
   test.each([404, 410])("%i means broken", async (status) => {
@@ -167,7 +185,7 @@ describe("formatReport", () => {
 
 ## Could not check
 
-These may be fine. The website blocked the check or didn't answer.
+These may be fine. The website blocked the check, had an error or didn't answer.
 
 - ${url}/busy (HTTP 429), used by C
 `);

@@ -1,10 +1,11 @@
 /**
- * Checks that every photo and menu link in the gallery still works.
+ * Checks the photo and menu links of every drink shown in the gallery.
  *
  *   node scripts/check-links.ts
  *
- * Node runs this file directly, so it and the files it loads must import each
- * other by relative path, not with "@/".
+ * Node 24.2 or later runs this file directly, so it and the files it loads must
+ * import each other by relative path, not with "@/". Only "import type" may use
+ * "@/", because Node removes those lines.
  */
 import { appendFileSync, writeFileSync } from "node:fs";
 import { DRINKS, getVisibleDrinks, type BobaDrink } from "../lib/drinks.ts";
@@ -19,23 +20,27 @@ interface Link {
 }
 
 interface CheckResult {
-  /** "unchecked" means the website blocked the check or didn't answer. */
+  /** "unchecked" means the website blocked the check, had an error or didn't answer. */
   status: "ok" | "broken" | "unchecked";
   detail: string;
 }
 
 export function collectLinks(drinks: BobaDrink[]): Link[] {
-  const drinksByUrl = new Map<string, string[]>();
+  const drinksByUrl = new Map<string, Set<string>>();
 
   for (const drink of getVisibleDrinks(drinks)) {
     for (const address of [drink.imageUrl, drink.menuUrl]) {
       if (!address) continue;
       // The part after "#" is never sent to the website.
       const [url] = address.split("#");
-      drinksByUrl.set(url, [...(drinksByUrl.get(url) ?? []), drink.name]);
+      const names = drinksByUrl.get(url) ?? new Set();
+      drinksByUrl.set(url, names.add(drink.name));
     }
   }
-  return Array.from(drinksByUrl, ([url, names]) => ({ url, drinks: names }));
+  return Array.from(drinksByUrl, ([url, names]) => ({
+    url,
+    drinks: [...names],
+  }));
 }
 
 export async function checkLink(
@@ -52,9 +57,9 @@ export async function checkLink(
   };
 
   try {
-    let response = await request("HEAD");
-    // Some websites answer only GET correctly.
-    if (!response.ok) response = await request("GET");
+    // Some websites answer only GET correctly, and refuse or drop HEAD.
+    let response = await request("HEAD").catch(() => undefined);
+    if (!response?.ok) response = await request("GET");
 
     const detail = `HTTP ${response.status}`;
     if (response.ok) return { status: "ok", detail };
@@ -118,7 +123,7 @@ export function formatReport(results: (Link & CheckResult)[]): string {
   if (unchecked.length > 0) {
     sections.push(
       "## Could not check",
-      "These may be fine. The website blocked the check or didn't answer.",
+      "These may be fine. The website blocked the check, had an error or didn't answer.",
       list(unchecked)
     );
   }

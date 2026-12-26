@@ -25,6 +25,7 @@ describe("drink catalog", () => {
     expect(blocked).toEqual([]);
   });
 
+  // The gallery covers US menus only, and Chagee's China menu is different.
   test("has no drinks or photos from Chagee China", () => {
     const chinaHost = "img-official-prod-cn.chagee.com";
     const chinaDrinks = DRINKS.filter(
@@ -36,12 +37,12 @@ describe("drink catalog", () => {
     expect(allowedImageHosts).not.toContain(chinaHost);
   });
 
-  test("every description is 40 characters or shorter", () => {
-    const tooLong = DRINKS.filter(
-      (drink) => drink.description.length > 40
+  test("every description is 50 to 90 characters long", () => {
+    const wrongLength = DRINKS.filter(
+      ({ description }) => description.length < 50 || description.length > 90
     ).map((drink) => drink.id);
 
-    expect(tooLong).toEqual([]);
+    expect(wrongLength).toEqual([]);
   });
 
   test("no photo comes from a shop's test server", () => {

@@ -65,8 +65,11 @@ function UrlFilteredGallery(props: GalleryProps) {
     <GalleryView
       {...props}
       filters={{
-        ...urlFilters,
         query,
+        // An old link may name a category this page has no tab for.
+        category:
+          props.categories.find((known) => known === urlFilters.category) ??
+          "All",
         shop: props.singleShop ? "All" : urlFilters.shop,
       }}
       onFiltersChange={(changes) => {
@@ -86,6 +89,12 @@ function readCurrentFilters() {
   return readFilters(new URLSearchParams(window.location.search));
 }
 
+/**
+ * Uses the browser's history directly because every drink is already on the
+ * page, so there is nothing to ask the server for. Next.js notices the change
+ * and updates useSearchParams. Starts from the live URL because the rendered
+ * filters can be slightly behind it.
+ */
 function updateUrl(
   method: "pushState" | "replaceState",
   changes: Partial<Filters>

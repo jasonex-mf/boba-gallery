@@ -35,7 +35,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-premium-jasmine-milk-tea",
     name: "Premium Jasmine Milk Tea",
     categories: ["Milk Tea"],
-    description: "Floral jasmine tea with milk.",
+    description: "Fragrant double-petal jasmine tea softened with milk for a light, floral cup.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Premium-Jasmine-Milk-Tea.png",
     ingredients: ["Jasmine tea", "Sugar"],
@@ -48,7 +48,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-osmanthus-milk-tea",
     name: "Osmanthus Milk Tea",
     categories: ["Milk Tea"],
-    description: "Longjing tea, osmanthus, and milk.",
+    description: "Nutty Longjing green tea with sweet osmanthus flowers and a milky finish.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Osmanthus-Milk-Tea-1.png",
     ingredients: ["Longjing green tea", "Osmanthus flower"],
@@ -61,7 +61,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-white-champaca-milk-tea",
     name: "White Champaca Milk Tea",
     categories: ["Milk Tea"],
-    description: "Orchid-scented mountain tea with milk.",
+    description: "Mengding mountain tea with a soft orchid scent, mellowed with milk.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/White-Champaca-Milk-Tea.png",
     ingredients: ["Mengding mountain tea", "White champaca flower"],
@@ -74,7 +74,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-gardenia-milk-tea",
     name: "Gardenia Milk Tea",
     categories: ["Milk Tea"],
-    description: "Sichuan green tea, gardenia, and milk.",
+    description: "Sichuan green tea scented with gardenia: fresh, floral, and lightly creamy.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Gardenia-Milk-Tea.png",
     ingredients: ["Sichuan green tea", "Gardenia flower"],
@@ -87,7 +87,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-snowy-dancong",
     name: "Snowy DanCong",
     categories: ["Milk Tea"],
-    description: "Dan Cong oolong with whipped cream.",
+    description: "Rich Dan Cong oolong under a layer of whipped cream, like a tea dessert.",
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-DanCong.png",
     ingredients: ["Dan Cong oolong tea", "Snowy whipped cream"],
     tags: ["oolong", "whipped cream"],
@@ -99,7 +99,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-snowy-gardenia",
     name: "Snowy Gardenia",
     categories: ["Milk Tea"],
-    description: "Gardenia tea with whipped cream.",
+    description: "Floral gardenia tea topped with whipped cream that melts in as you sip.",
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Gardenia.png",
     ingredients: ["Gardenia-infused tea", "Snowy whipped cream"],
     tags: ["floral", "whipped cream"],
@@ -111,7 +111,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-snowy-jasmine",
     name: "Snowy Jasmine",
     categories: ["Milk Tea"],
-    description: "Jasmine tea with whipped cream.",
+    description: "Bright jasmine tea balanced by a sweet, airy layer of whipped cream.",
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Jasmine.png",
     ingredients: ["Jasmine tea", "Snowy whipped cream"],
     tags: ["floral", "whipped cream"],
@@ -123,7 +123,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-snowy-peach-oolong",
     name: "Snowy Peach Oolong",
     categories: ["Milk Tea"],
-    description: "Peach oolong with whipped cream.",
+    description: "Fruity, fragrant peach oolong finished with a soft whipped cream top.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Peach-Oolong-1.png",
     ingredients: ["Peach oolong tea", "Snowy whipped cream"],
@@ -136,7 +136,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-white-champaca-matcha",
     name: "White Champaca Matcha",
     categories: ["Matcha", "Milk Tea"],
-    description: "Matcha and white champaca with cream.",
+    description: "Earthy matcha and floral white champaca tea under a layer of whipped cream.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/White-Champaca-Matcha.webp",
     ingredients: ["Matcha", "White champaca tea", "Snowy whipped cream"],
@@ -149,7 +149,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-premium-jasmine-matcha",
     name: "Premium Jasmine Matcha",
     categories: ["Matcha", "Milk Tea"],
-    description: "Matcha and jasmine tea with cream.",
+    description: "Grassy matcha mixed with fragrant jasmine tea and topped with whipped cream.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Premium-Jasmine-Matcha.webp",
     ingredients: ["Matcha", "Jasmine tea", "Snowy whipped cream"],
@@ -162,7 +162,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-pistachio-jasmine-coconut",
     name: "Pistachio Jasmine Coconut",
     categories: ["Milk Tea"],
-    description: "Jasmine tea, pistachio, and coconut.",
+    description: "Jasmine tea with nutty pistachio, creamy coconut, and whipped cream on top.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Pistachio-Jasmine-Coconut.webp",
     ingredients: ["Jasmine tea", "Pistachio", "Coconut", "Snowy whipped cream"],
@@ -175,7 +175,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-pistachio-white-champaca-coconut",
     name: "Pistachio White Champaca Coconut",
     categories: ["Milk Tea"],
-    description: "White champaca, pistachio, and coconut.",
+    description: "White champaca tea with pistachio and coconut: floral, nutty, and creamy.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Pistachio-White-Champaca-Coconut.webp",
     ingredients: ["White champaca tea", "Pistachio", "Coconut", "Snowy whipped cream"],
@@ -188,7 +188,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-gardenia-iced-tea",
     name: "Gardenia Iced Tea",
     categories: ["Pure Tea"],
-    description: "Iced gardenia tea, no milk.",
+    description: "Gardenia tea over ice with no milk, for a clean, floral, refreshing drink.",
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Gardenia-Iced-Tea.webp",
     ingredients: ["Gardenia-infused tea", "Ice"],
     tags: ["floral", "no dairy"],
@@ -200,7 +200,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-premium-jasmine-iced-tea",
     name: "Premium Jasmine Iced Tea",
     categories: ["Pure Tea"],
-    description: "Iced jasmine tea, no milk.",
+    description: "Chilled jasmine tea without milk, so the floral fragrance comes right through.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Premium-Jasmine-Iced-Tea.webp",
     ingredients: ["Jasmine tea", "Ice"],
@@ -213,7 +213,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-jasmine-mango-smoothie",
     name: "Jasmine Mango Smoothie",
     categories: ["Fruit Tea"],
-    description: "Jasmine tea and mango smoothie.",
+    description: "Ripe mango blended with jasmine tea into a thick, fruity, floral smoothie.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/08/Jasmine-Mango-Smoothie-3.webp",
     ingredients: ["Jasmine tea", "Mango", "Ice"],
@@ -226,7 +226,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-white-champaca-oolong-milk-tea",
     name: "White Champaca Oolong Milk Tea",
     categories: ["Milk Tea"],
-    description: "Floral Jinxuan oolong with milk.",
+    description: "Smooth Jinxuan oolong scented with white champaca, floral first and milky after.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/White-Champaca-Oolong-Milk-Tea.webp",
     ingredients: ["Jinxuan oolong tea", "White champaca flower", "Milk"],
@@ -239,7 +239,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-dancong-oolong-milk-tea",
     name: "DanCong Oolong Milk Tea",
     categories: ["Milk Tea"],
-    description: "Mellow, floral oolong with milk.",
+    description: "Full-bodied Fenghuang mountain oolong with milk and a lasting floral aroma.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/DanCong-Oolong-Milk-Tea.png",
     ingredients: ["DanCong oolong tea", "Milk"],
@@ -252,7 +252,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-gardenia-oolong-milk-tea",
     name: "Gardenia Oolong Milk Tea",
     categories: ["Milk Tea"],
-    description: "Light oolong, gardenia, and milk.",
+    description: "Jinxuan oolong and gardenia green tea with milk, delicate and easy to drink.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Gardenia-Oolong-Milk-Tea.webp",
     ingredients: ["Jinxuan oolong tea", "Gardenia Maofeng tea", "Milk"],
@@ -265,7 +265,7 @@ export const DRINKS: BobaDrink[] = [
     id: "molly-peach-tieguanyin-oolong-milk-tea",
     name: "Peach Tieguanyin Oolong Milk Tea",
     categories: ["Milk Tea"],
-    description: "Toasty oolong with peach and milk.",
+    description: "Aged, toasty Tieguanyin oolong with ripe peach and milk to round it out.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Peach-Tieguanyin-Oolong-Milk-Tea.png",
     ingredients: ["Tieguanyin oolong tea", "Peach", "Milk"],
@@ -278,7 +278,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-king-jasmine-guava",
     name: "King Jasmine Guava",
     categories: ["Fruit Tea", "Milk Tea"],
-    description: "Jasmine tea, red guava, and milk.",
+    description: "Jasmine tea blended with red guava and milk under a fluffy guava cloud.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/06/4d2ea5cf-e5e0-487f-a2c2-77bdb1fac8f5.png",
     ingredients: ["Jasmine tea", "Red guava", "Guava cloud"],
@@ -291,7 +291,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-golden-oolong-yuzu",
     name: "Golden Oolong Yuzu",
     categories: ["Fruit Tea"],
-    description: "Golden oolong with bright yuzu.",
+    description: "Golden oolong with orchid notes, sweet-tart yuzu, and a touch of dried lemon.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/06/fce25e65-c92e-4d70-be35-80fe731cd3f1.png",
     ingredients: ["Golden oolong tea", "Yuzu", "Dried lemon"],
@@ -304,7 +304,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-longjing-cheese-milk-tea",
     name: "Longjing Cheese Milk Tea",
     categories: ["Milk Tea"],
-    description: "Nutty Longjing tea with salted cheese.",
+    description: "Nutty Longjing tea and roasted buckwheat with a savory salted cheese cloud.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/07/853b8ed2-0aa8-4251-857e-3f7f6226bfa8.png",
     ingredients: ["Longjing tea", "Roasted buckwheat", "Salted cheese cream", "Cheese cloud"],
@@ -317,7 +317,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-yingde-cheese-milk-tea",
     name: "Yingde Cheese Milk Tea",
     categories: ["Milk Tea"],
-    description: "Black tea with a salted cheese cloud.",
+    description: "Yingde black tea from Guangdong topped with rich, lightly salted cheese cream.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/06/803c4774-9508-4c70-aac8-d881b2debbbd.png",
     ingredients: ["Yingde black tea", "Salted cheese cream", "Cheese cloud"],
@@ -330,7 +330,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-mochi-yingde-black-milk-tea",
     name: "Mochi Yingde Black Milk Tea",
     categories: ["Milk Tea"],
-    description: "Honeyed black tea with cheese mochi.",
+    description: "Honeyed black tea layered with soft cheese mochi and chewy glutinous rice.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/cd4503ff-6d6c-41fb-8f81-148769d29f05.webp",
     ingredients: ["Yingde black tea", "Cheese mochi", "Glutinous rice"],
@@ -343,7 +343,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-jasmine-milk-tea",
     name: "Jasmine Milk Tea",
     categories: ["Milk Tea"],
-    description: "Light, floral jasmine tea with milk.",
+    description: "Light jasmine tea made with real milk, fresh and floral with a soft finish.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/eae33770-ff7e-46ad-9abb-2dd859f79271.webp",
     ingredients: ["Jasmine tea"],
@@ -356,7 +356,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-kale-boost-tea",
     name: "Kale Boost Tea",
     categories: ["Fruit Tea"],
-    description: "Fresh-pressed kale with chia seeds.",
+    description: "Fresh-pressed kale with chia seeds, a light and refreshing green drink.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/97b258a2-d3ce-4b1a-a3c3-aaa2cc4306d3.webp",
     ingredients: ["Kale juice", "Chia seeds"],
@@ -369,7 +369,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-triple-supreme-matcha-latte",
     name: "Triple Supreme Matcha Latte",
     categories: ["Matcha"],
-    description: "Matcha cloud, mochi, and jelly.",
+    description: "Matcha three ways: a creamy cheese cloud, chewy mochi, and smooth jelly.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/77232750-34f2-4659-ae4e-38b4361e6b2e.webp",
     ingredients: ["Matcha", "Cheese cloud", "Matcha mochi", "Matcha jelly"],
@@ -382,7 +382,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-coconut-mango-boom",
     name: "Coconut Mango Boom",
     categories: ["Fruit Tea"],
-    description: "Fresh mango, coconut milk, and sago.",
+    description: "Fresh mango and coconut milk with chewy sago and coconut milk jelly.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/caa9922e-ba14-4768-9a76-ab19384a4799.webp",
     ingredients: ["Mango", "Coconut milk", "Sago", "Coconut milk jelly"],
@@ -395,7 +395,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-crisp-grape-boom",
     name: "Crisp Grape Boom",
     categories: ["Fruit Tea"],
-    description: "Crushed grapes with jasmine tea.",
+    description: "Gently crushed fresh grapes over jasmine tea, juicy with a floral finish.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/324bfd88-0c98-473d-81c7-6e882279409d.webp",
     ingredients: ["Fresh grapes", "Jasmine tea"],
@@ -408,7 +408,7 @@ export const DRINKS: BobaDrink[] = [
     id: "heytea-supreme-brown-sugar-bobo-milk-tea",
     name: "Supreme Brown Sugar Bobo Milk Tea",
     categories: ["Milk Tea"],
-    description: "Black tea latte with brown sugar boba.",
+    description: "Black tea latte with slow-cooked brown sugar boba, chewy and deeply sweet.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/3e6ca30a-09d1-4c2a-a2b6-98beac5b1207.webp",
     ingredients: ["Aged tapioca", "Brown sugar", "Black tea latte"],
@@ -421,7 +421,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-boya-tea-latte-jasmine-green",
     name: "BOYA Tea Latte (Jasmine Green)",
     categories: ["Latte"],
-    description: "Silky, floral jasmine tea latte.",
+    description: "The shop's bestseller: fragrant jasmine green tea with silky, smooth milk.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251214/46854f77-5e6f-458b-a286-ca2863608e45.jpg",
     ingredients: ["Jasmine green tea"],
@@ -434,7 +434,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-peach-oolong-tea-latte",
     name: "Peach Oolong Tea Latte",
     categories: ["Latte"],
-    description: "Oolong latte with juicy white peach.",
+    description: "Floral oolong and juicy white peach with milk, fruity with a light roast.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/744ffb65-dba4-4a86-862e-a50607f818bd.jpg",
     ingredients: ["Oolong tea", "White peach"],
@@ -447,7 +447,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-amber-oolong-tea-latte",
     name: "Amber Oolong Tea Latte",
     categories: ["Latte"],
-    description: "Toasty, nutty roasted oolong latte.",
+    description: "Roasted oolong with milk, full of toasty caramel and nutty flavor.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/bc5225b8-fd62-470c-972c-7a32e032e4fb.jpg",
     ingredients: ["Roasted oolong tea"],
@@ -460,7 +460,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-roasted-black-tea-latte",
     name: "Roasted Black Tea Latte",
     categories: ["Latte"],
-    description: "Smoky, chocolatey black tea latte.",
+    description: "Full-bodied black tea with milk, smoky up front and chocolatey underneath.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/5a61cb39-6354-4a35-97ed-c819b97dcaa9.jpg",
     ingredients: ["Roasted black tea"],
@@ -473,7 +473,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-ceylon-black-tea-latte",
     name: "Ceylon Black Tea Latte",
     categories: ["Latte"],
-    description: "Ceylon tea latte with citrus notes.",
+    description: "Sri Lankan black tea with milk, showing hints of citrus, fruit, and honey.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/a5e77741-6f45-48d3-a3d3-c4d195a94d06.jpg",
     ingredients: ["Ceylon black tea"],
@@ -486,7 +486,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-jasmine-green-pure-tea",
     name: "Jasmine Green Pure Tea",
     categories: ["Pure Tea"],
-    description: "Light, floral jasmine green tea.",
+    description: "Green tea scented with jasmine blossoms, light and smooth with no milk.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/d9df46eb-716d-4411-a6a1-f4d7f6c581e9.jpg",
     ingredients: ["Jasmine green tea"],
@@ -499,7 +499,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-peach-oolong-pure-tea",
     name: "Peach Oolong Pure Tea",
     categories: ["Pure Tea"],
-    description: "White peach and roasted oolong tea.",
+    description: "Roasted oolong with white peach, fruity up front with a caramel finish.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/26b8c321-10bb-4cc9-9cbd-6aa93ee25ca7.jpg",
     ingredients: ["Oolong tea", "White peach"],
@@ -512,7 +512,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-amber-oolong-pure-tea",
     name: "Amber Oolong Pure Tea",
     categories: ["Pure Tea"],
-    description: "Da Hong Pao oolong with caramel notes.",
+    description: "Roasted Da Hong Pao oolong, rich and earthy with toasty caramel notes.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/5942e006-c537-42c0-9085-fc43798efcd1.jpg",
     ingredients: ["Da Hong Pao oolong tea"],
@@ -525,7 +525,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-roasted-black-pure-tea",
     name: "Roasted Black Pure Tea",
     categories: ["Pure Tea"],
-    description: "Bold, smoky pinewood-dried black tea.",
+    description: "Black tea dried over pinewood fires for a bold, smoky, chocolatey cup.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/78eedb6e-254f-4d2f-996c-eaf843d6fc31.jpg",
     ingredients: ["Pinewood-smoked black tea"],
@@ -538,7 +538,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-ceylon-black-pure-tea",
     name: "Ceylon Black Pure Tea",
     categories: ["Pure Tea"],
-    description: "Smooth black tea with a hint of citrus.",
+    description: "Smooth Sri Lankan black tea with gentle citrus, fruit, and honey notes.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/a1bef8f1-8206-4174-8272-80f0cc20dd4c.jpg",
     ingredients: ["Ceylon black tea"],
@@ -551,7 +551,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-matcha-latte",
     name: "Matcha Latte",
     categories: ["Matcha"],
-    description: "Creamy matcha with whole or oat milk.",
+    description: "Earthy matcha with your choice of whole or oat milk, smooth and creamy.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/95ae5acc-a028-4c34-a468-47d29c8a21ac.webp",
     ingredients: ["Matcha"],
@@ -564,7 +564,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-jasmine-green-matcha-latte",
     name: "Jasmine Green Matcha Latte",
     categories: ["Matcha"],
-    description: "Matcha and jasmine green tea with milk.",
+    description: "Vibrant matcha and jasmine green tea with milk, creamy with a floral lift.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/2653b300-9d27-443b-a203-3d1fc8ff3c89.webp",
     ingredients: ["Matcha", "Jasmine green tea"],
@@ -577,7 +577,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-peach-oolong-matcha-latte",
     name: "Peach Oolong Matcha Latte",
     categories: ["Matcha"],
-    description: "Matcha and peach oolong with milk.",
+    description: "Matcha and peach oolong with milk, smooth with a bright peach flavor.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/71b2977c-92bc-4a7a-b58d-a7589adb5642.webp",
     ingredients: ["Matcha", "Peach oolong tea"],
@@ -590,7 +590,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-jasmine-green-citrus-teafresher",
     name: "Jasmine Green Citrus Teafresher",
     categories: ["Fruit Tea"],
-    description: "Jasmine green tea, lemon, and lime.",
+    description: "Jasmine green tea with fresh lemon and lime: floral, tart, and refreshing.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/445c3cca-3ab1-434d-84b1-4ab079e4f8ae.jpg",
     ingredients: ["Jasmine green tea", "Lemon", "Lime"],
@@ -603,7 +603,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-matcha-citrus-teafresher",
     name: "Matcha Citrus Teafresher",
     categories: ["Matcha", "Fruit Tea"],
-    description: "Bright matcha with lemon and lime.",
+    description: "Matcha with fresh lemon and lime, a bright and tangy change from a latte.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/bb5fbaa2-3de5-4669-8196-6f2bffae9fe8.webp",
     ingredients: ["Matcha", "Lemon", "Lime"],
@@ -616,7 +616,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-peach-oolong-citrus-teafresher",
     name: "Peach Oolong Citrus Teafresher",
     categories: ["Fruit Tea"],
-    description: "Peach oolong with lemon and lime.",
+    description: "White peach and oolong tea with fresh lemon and lime, sweet and then tart.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/eb53db75-42f9-40dd-9c74-f6f831bbfeeb.jpg",
     ingredients: ["Oolong tea", "White peach", "Lemon", "Lime"],
@@ -629,7 +629,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-roasted-black-citrus-teafresher",
     name: "Roasted Black Citrus Teafresher",
     categories: ["Fruit Tea"],
-    description: "Bold black tea with lemon and lime.",
+    description: "Bold, smoky black tea sharpened with fresh-squeezed lemon and lime.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/232102c4-f821-4ffc-b39f-9b4a52e31c82.jpg",
     ingredients: ["Roasted black tea", "Lemon", "Lime"],
@@ -642,7 +642,7 @@ export const DRINKS: BobaDrink[] = [
     id: "chagee-daydream",
     name: "CHAGEE Daydream",
     categories: ["Specialty"],
-    description: "Blended oolong, caramel, and cream.",
+    description: "Roasted oolong and caramel blended with ice, topped with whipped cream.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/d012aa71-e9c0-4a1d-a256-32fd2188d491.jpg",
     ingredients: ["Roasted oolong tea", "Caramel", "Ice", "Whipped cream"],
@@ -655,7 +655,7 @@ export const DRINKS: BobaDrink[] = [
     id: "gong-cha-brown-sugar-black-milk-tea-with-pearl",
     name: "Brown Sugar Black Milk Tea with Pearl",
     categories: ["Milk Tea"],
-    description: "Black milk tea, brown sugar, and pearls.",
+    description: "Black milk tea with rich brown sugar and plenty of chewy tapioca pearls.",
     imageUrl:
       "https://a.storyblok.com/f/287879189776283/420x784/2832af55d9/06-brown-sugar-black-milk-tea-with-pearl-420x784.png",
     ingredients: ["Black milk tea", "Brown sugar", "Pearls"],
@@ -668,7 +668,7 @@ export const DRINKS: BobaDrink[] = [
     id: "gong-cha-brown-sugar-oolong-milk-tea",
     name: "Brown Sugar Oolong Milk Tea",
     categories: ["Milk Tea"],
-    description: "Oolong milk tea with brown sugar.",
+    description: "Fragrant oolong milk tea with the caramel-like sweetness of brown sugar.",
     imageUrl:
       "https://a.storyblok.com/f/287879189776283/420x784/b8ff0b5dd0/77-brown-sugar-oolong-milk-tea.png",
     ingredients: ["Oolong milk tea", "Brown sugar"],
@@ -681,7 +681,7 @@ export const DRINKS: BobaDrink[] = [
     id: "gong-cha-panda-black-milk-tea",
     name: "Panda Black Milk Tea",
     categories: ["Milk Tea"],
-    description: "Black milk tea with two kinds of pearls.",
+    description: "Black milk tea with both black and white pearls for two kinds of chew.",
     imageUrl:
       "https://a.storyblok.com/f/287879189776283/420x784/d089f6b90a/177-panda-black-milk-tea.png",
     ingredients: ["Black milk tea", "Pearls", "White pearls"],
@@ -694,7 +694,7 @@ export const DRINKS: BobaDrink[] = [
     id: "gong-cha-earl-grey-milk-tea-with-3-js",
     name: "Earl Grey Milk Tea with 3 J's",
     categories: ["Milk Tea"],
-    description: "Earl Grey milk tea with three toppings.",
+    description: "Citrusy Earl Grey milk tea with pearls, white pearls, and coconut jelly.",
     imageUrl:
       "https://a.storyblok.com/f/287879189776283/420x784/6388982653/182-earlgrey-milk-tea-with-3js.png",
     ingredients: ["Earl Grey milk tea", "Pearls", "White pearls", "Coconut jelly"],
@@ -707,7 +707,7 @@ export const DRINKS: BobaDrink[] = [
     id: "gong-cha-caramel-black-milk-tea",
     name: "Caramel Black Milk Tea",
     categories: ["Milk Tea"],
-    description: "Black milk tea with buttery caramel.",
+    description: "Smooth black tea and milk sweetened with rich, buttery caramel.",
     imageUrl:
       "https://a.storyblok.com/f/287879189776283/420x784/4fd363e16b/181-caramel-black-milk-tea.png",
     ingredients: ["Black tea", "Milk", "Caramel"],
@@ -720,7 +720,7 @@ export const DRINKS: BobaDrink[] = [
     id: "gong-cha-oolong-milk-tea",
     name: "Oolong Milk Tea",
     categories: ["Milk Tea"],
-    description: "Creamy roasted oolong milk tea.",
+    description: "Roasted oolong with a creamy base, toasty up front with a mellow finish.",
     imageUrl:
       "https://a.storyblok.com/f/287879189776283/420x784/b623a8347b/13-oolong-milk-tea.png",
     ingredients: ["Roasted oolong tea"],
@@ -733,7 +733,7 @@ export const DRINKS: BobaDrink[] = [
     id: "gong-cha-strawberry-green-milk-tea",
     name: "Strawberry Green Milk Tea",
     categories: ["Milk Tea"],
-    description: "Green milk tea with strawberry.",
+    description: "Light green milk tea with sweet strawberry, fruity and creamy at once.",
     imageUrl:
       "https://a.storyblok.com/f/287879189776283/420x784/7fc327a453/152-strawberry-green-milk-tea.png",
     ingredients: ["Green milk tea", "Strawberry flavor"],
@@ -746,7 +746,7 @@ export const DRINKS: BobaDrink[] = [
     id: "gong-cha-winter-melon-milk-tea",
     name: "Winter Melon Milk Tea",
     categories: ["Milk Tea"],
-    description: "Alishan milk tea with winter melon.",
+    description: "Floral Alishan tea and milk with mellow, caramel-like winter melon syrup.",
     imageUrl:
       "https://a.storyblok.com/f/287879189776283/420x784/84991e534f/116-winter-melon-black-tea.png",
     ingredients: ["Alishan tea", "Winter melon syrup"],
@@ -759,7 +759,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-green-tea-with-salted-cheese",
     name: "Green Tea with Salted Cheese",
     categories: ["Specialty"],
-    description: "Green tea topped with salted cheese.",
+    description: "Light green tea under a creamy, savory layer of salted cheese.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg3vDFzwYo_NPz0wMw-wI45AM.png.webp",
     ingredients: ["Green tea", "Salted cheese"],
@@ -772,7 +772,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-black-tea-with-salted-cheese",
     name: "Black Tea with Salted Cheese",
     categories: ["Specialty"],
-    description: "Black tea topped with salted cheese.",
+    description: "Bold black tea topped with creamy salted cheese, both sweet and savory.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/2/8/ABUIABACGAAgi9-GzwYo2vSA8AUwiA44iA4.jpg.webp",
     ingredients: ["Black tea", "Salted cheese"],
@@ -785,7 +785,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-squeezed-lemon-honey-jasmine-green-tea",
     name: "Freshly Squeezed Lemon Honey Jasmine Green Tea",
     categories: ["Fruit Tea"],
-    description: "Jasmine green tea, lemon, and honey.",
+    description: "Fresh-squeezed lemon and honey in jasmine green tea: tart, sweet, and floral.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg3vDFzwYosIiugAIw-wI45AM.png.webp",
     ingredients: ["Jasmine green tea", "Lemon", "Honey"],
@@ -798,7 +798,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-squeezed-lemon-black-tea",
     name: "Freshly Squeezed Lemon Black Tea",
     categories: ["Fruit Tea"],
-    description: "Black tea with fresh lemon.",
+    description: "Black tea with fresh-squeezed lemon, a crisp and tangy classic.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/2/8/ABUIABACGAAgjt-GzwYopbbnvgUwiA44iA4.jpg.webp",
     ingredients: ["Black tea", "Lemon"],
@@ -811,7 +811,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-grapefruit-jasmine-green-tea",
     name: "Grapefruit Jasmine Green Tea",
     categories: ["Fruit Tea"],
-    description: "Jasmine green tea with grapefruit.",
+    description: "Juicy grapefruit with jasmine green tea, a little bitter and very refreshing.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg3vDFzwYo-pDVvgIw-wI45AM.png.webp",
     ingredients: ["Jasmine green tea", "Grapefruit"],
@@ -824,7 +824,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-boba-milk-tea",
     name: "Boba Milk Tea",
     categories: ["Milk Tea"],
-    description: "Classic milk tea with chewy boba.",
+    description: "Classic creamy milk tea with chewy boba, a good place to start.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/2/8/ABUIABACGAAgi9-GzwYojbOKRTCIDjiIDg.jpg.webp",
     ingredients: ["Milk tea", "Boba"],
@@ -837,7 +837,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-oreo-milk-tea",
     name: "Oreo Milk Tea",
     categories: ["Milk Tea"],
-    description: "Milk tea with Oreo cookies.",
+    description: "Creamy milk tea with Oreo cookies for a sweet cookies-and-cream taste.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/2/8/ABUIABACGAAgkd-GzwYoxNaRoQMwiA44iA4.jpg.webp",
     ingredients: ["Milk tea", "Oreo"],
@@ -850,7 +850,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-milk-tea-with-oreo-and-puff-cream",
     name: "Milk Tea with Oreo & Puff Cream",
     categories: ["Milk Tea"],
-    description: "Milk tea with Oreo and puff cream.",
+    description: "Milk tea with chocolatey Oreo and fluffy puff cream, close to a dessert.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg4PDFzwYouPjv_AUw-wI45AM.png.webp",
     ingredients: ["Milk tea", "Oreo", "Puff cream"],
@@ -863,7 +863,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-ube-milk-tea-with-taro-ball",
     name: "Ube Milk Tea with Taro Ball",
     categories: ["Milk Tea"],
-    description: "Ube milk tea with chewy taro balls.",
+    description: "Sweet, nutty ube (purple yam) milk tea with soft, chewy taro balls.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg3-DFzwYoypzlcDD-AjjkAw.png.webp",
     ingredients: ["Ube", "Milk tea", "Taro balls"],
@@ -876,7 +876,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-ube-milk-tea-with-taro-puff-cream-boba",
     name: "Ube Milk Tea with Taro Puff Cream Boba",
     categories: ["Milk Tea"],
-    description: "Ube milk tea, taro puff cream, and boba.",
+    description: "Ube (purple yam) milk tea with fluffy taro puff cream and chewy boba.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/2/8/ABUIABACGAAgld-GzwYonufWjwcwiA44iA4.jpg.webp",
     ingredients: ["Ube", "Milk tea", "Taro puff cream", "Boba"],
@@ -889,7 +889,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-mango-matcha-smoothie",
     name: "Mango Matcha Smoothie",
     categories: ["Matcha"],
-    description: "Blended mango and matcha.",
+    description: "Sweet mango blended with earthy matcha into a thick, fruity smoothie.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg3-DFzwYo7u2KyQYw-wI45AM.png.webp",
     ingredients: ["Mango", "Matcha"],
@@ -902,7 +902,7 @@ export const DRINKS: BobaDrink[] = [
     id: "happy-lemon-strawberry-shortcake-smoothie",
     name: "Strawberry Shortcake Smoothie",
     categories: ["Specialty"],
-    description: "Strawberry shortcake-style smoothie.",
+    description: "A sweet strawberry smoothie inspired by a slice of strawberry shortcake.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg3-DFzwYo-IbrtgUw-wI45AM.png.webp",
     ingredients: ["Strawberry"],
@@ -915,7 +915,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-kung-fu-milk-tea",
     name: "Kung Fu Milk Tea",
     categories: ["Milk Tea"],
-    description: "Creamy, lightly sweet Earl Grey tea.",
+    description: "The shop's signature Earl Grey milk tea: creamy, fragrant, and lightly sweet.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-kung-fu-milk-tea.jpg",
     ingredients: ["Earl Grey tea", "Milk powder", "Cane sugar"],
@@ -928,7 +928,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-thai-milk-tea",
     name: "Thai Milk Tea",
     categories: ["Milk Tea"],
-    description: "Creamy, spiced Thai tea.",
+    description: "Warmly spiced Thai tea with a rich, creamy finish and a touch of cane sugar.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-thai-milk-tea.jpg",
     ingredients: ["Thai milk tea", "Cane sugar"],
@@ -941,7 +941,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-taro-milk-tea",
     name: "Taro Milk Tea",
     categories: ["Milk Tea"],
-    description: "Nutty taro with Earl Grey milk tea.",
+    description: "Sweet, nutty taro blended into Earl Grey milk tea for a smooth, creamy cup.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/11/kung-fu-tea-taro-milk-tea.jpg",
     ingredients: ["Taro", "Earl Grey tea", "Milk powder"],
@@ -954,7 +954,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-oolong-milk-tea",
     name: "Oolong Milk Tea",
     categories: ["Milk Tea"],
-    description: "Smooth, creamy oolong tea.",
+    description: "Smooth oolong with a simple creamy base that lets the tea flavor stand out.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-oolong-milk-tea.jpg",
     ingredients: ["Oolong tea", "Milk powder"],
@@ -967,7 +967,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-coconut-milk-tea",
     name: "Coconut Milk Tea",
     categories: ["Milk Tea"],
-    description: "Earl Grey milk tea with coconut.",
+    description: "Earl Grey milk tea with a sweet, tropical coconut flavor.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-coconut-milk-tea.jpg",
     ingredients: ["Coconut", "Earl Grey tea", "Milk powder"],
@@ -980,7 +980,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-mango-green-tea",
     name: "Mango Green Tea",
     categories: ["Fruit Tea"],
-    description: "Jasmine green tea, mango, and jelly.",
+    description: "Jasmine green tea with juicy mango and bites of soft mango jelly.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/11/kung-fu-tea-mango-green-tea.jpg",
     ingredients: ["Mango", "Jasmine green tea", "Mango jelly"],
@@ -993,7 +993,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-passion-fruit-green-tea",
     name: "Passion Fruit Green Tea",
     categories: ["Fruit Tea"],
-    description: "Jasmine green tea with passion fruit.",
+    description: "Tangy passion fruit over jasmine green tea: tart, fruity, and refreshing.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-passion-fruit-green-tea.jpg",
     ingredients: ["Passion fruit", "Jasmine green tea"],
@@ -1006,7 +1006,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-strawberry-lemonade",
     name: "Strawberry Lemonade",
     categories: ["Specialty"],
-    description: "Sweet strawberry lemonade.",
+    description: "Sweet strawberry mixed into tart lemonade, fruity and caffeine-free.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-strawberry-lemonade.jpg",
     ingredients: ["Strawberry", "Lemonade"],
@@ -1019,7 +1019,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-honey-green-tea",
     name: "Honey Green Tea",
     categories: ["Pure Tea"],
-    description: "Jasmine green tea with honey.",
+    description: "Jasmine green tea gently sweetened with honey: simple, light, and floral.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-honey-green-tea.jpg",
     ingredients: ["Jasmine green tea", "Honey"],
@@ -1032,7 +1032,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-winter-melon-tea",
     name: "Winter Melon Tea",
     categories: ["Specialty"],
-    description: "Mellow, sweet winter melon drink.",
+    description: "Caffeine-free winter melon drink with a mellow, caramel-like sweetness.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-winter-melon-tea.jpg",
     ingredients: ["Winter melon"],
@@ -1045,7 +1045,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-taro-slush",
     name: "Taro Slush",
     categories: ["Specialty"],
-    description: "Creamy taro blended with ice.",
+    description: "Sweet, nutty taro blended with ice into a creamy, caffeine-free slush.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-taro-slush.jpg",
     ingredients: ["Taro", "Milk powder", "Cane sugar", "Ice"],
@@ -1058,7 +1058,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-cocoa-cream-wow",
     name: "Cocoa Cream Wow",
     categories: ["Specialty"],
-    description: "Fresh milk with brown sugar boba.",
+    description: "Fresh milk with chewy brown sugar boba, rich, sweet, and caffeine-free.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-cocoa-cream-wow.jpg",
     ingredients: ["Fresh milk", "Brown sugar boba"],
@@ -1071,7 +1071,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-matcha-milk",
     name: "Matcha Milk",
     categories: ["Matcha"],
-    description: "Japanese matcha with milk.",
+    description: "Japanese matcha with lactose-free milk: smooth, creamy, and a little earthy.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-matcha-milk.jpg",
     ingredients: ["Matcha", "Lactose-free milk"],
@@ -1084,7 +1084,7 @@ export const DRINKS: BobaDrink[] = [
     id: "kung-fu-tea-strawberry-matcha-cream",
     name: "Strawberry Matcha Cream",
     categories: ["Matcha"],
-    description: "Strawberry milk topped with matcha.",
+    description: "Sweet strawberry milk under a creamy matcha cap, fruity below and earthy above.",
     imageUrl:
       "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-strawberry-matcha-cream.jpg",
     ingredients: ["Strawberry", "Milk", "Matcha milk cap"],

@@ -133,4 +133,22 @@ describe("Gallery shops", () => {
       expect(screen.getByRole("heading", { name: drink.name })).toBeDefined();
     }
   });
+
+  test("a category the shop doesn't sell falls back to All", () => {
+    window.history.replaceState(null, "", "/shops/gong-cha?category=Matcha");
+    const drinks = DRINKS.filter((drink) => drink.shopSlug === "gong-cha");
+    render(
+      <Gallery
+        singleShop
+        drinks={drinks}
+        categories={["Milk Tea"]}
+        shops={SHOPS.filter((shop) => shop.slug === "gong-cha")}
+      />
+    );
+
+    expect(
+      screen.getByRole("tab", { name: "All" }).getAttribute("aria-selected")
+    ).toBe("true");
+    expect(screen.getAllByRole("img")).toHaveLength(drinks.length);
+  });
 });
