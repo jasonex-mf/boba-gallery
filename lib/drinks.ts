@@ -20,7 +20,7 @@ export interface BobaDrink {
   imageUrl: string;
   /** What's actually in the cup. */
   ingredients: string[];
-  /** Short flavor tags shown as chips on the card. */
+  /** Extra words that search can find. Not shown on the card. */
   tags: string[];
   /** Whether the shop's US menu currently offers it. */
   status: DrinkStatus;

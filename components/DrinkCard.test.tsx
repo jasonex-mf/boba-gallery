@@ -17,4 +17,10 @@ describe("DrinkCard", () => {
 
     expect(screen.queryByText("Seasonal")).toBeNull();
   });
+
+  test("does not show search tags", () => {
+    render(<DrinkCard drink={{ ...DRINKS[0], tags: ["hidden-tag"] }} />);
+
+    expect(screen.queryByText(/hidden-tag/)).toBeNull();
+  });
 });

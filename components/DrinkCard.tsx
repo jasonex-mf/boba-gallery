@@ -48,14 +48,6 @@ export function DrinkCard({ drink }: { drink: BobaDrink }) {
           </ul>
         </div>
 
-        <div className="flex flex-wrap gap-2">
-          {drink.tags.map((tag) => (
-            <span key={tag} className="text-xs text-muted-foreground/70">
-              #{tag}
-            </span>
-          ))}
-        </div>
-
         <a
           href={drink.menuUrl}
           target="_blank"
