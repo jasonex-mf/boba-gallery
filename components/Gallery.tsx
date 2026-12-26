@@ -158,12 +158,13 @@ function GalleryView({
             onFiltersChange?.({ category: value as Filters["category"] })
           }
         >
-          <TabsList className="flex-wrap justify-center bg-transparent p-0 gap-2 h-auto text-foreground">
+          {/* The list and buttons size themselves so they can wrap onto more lines. */}
+          <TabsList className="flex-wrap justify-center bg-transparent p-0 gap-2 group-data-horizontal/tabs:h-auto text-foreground">
             {(["All", ...categories] as const).map((category) => (
               <TabsTrigger
                 key={category}
                 value={category}
-                className="rounded-full border border-foreground/25 bg-card/80 px-4 py-1.5 font-semibold text-foreground hover:bg-card hover:text-foreground data-active:bg-foreground data-active:text-background data-active:shadow-none dark:border-foreground/30 dark:data-active:bg-foreground dark:data-active:text-background"
+                className="h-auto flex-none rounded-full border border-foreground/25 bg-card/80 px-4 py-1.5 font-semibold text-foreground hover:bg-card hover:text-foreground data-active:bg-foreground data-active:text-background data-active:shadow-none dark:border-foreground/30 dark:data-active:bg-foreground dark:data-active:text-background"
               >
                 {category}
               </TabsTrigger>
