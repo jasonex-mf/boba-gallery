@@ -1,6 +1,6 @@
-import Image from "next/image";
 import type { BobaDrink } from "@/lib/drinks";
 import { getShop } from "@/lib/shops";
+import { DrinkImage } from "@/components/DrinkImage";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -8,20 +8,7 @@ export function DrinkCard({ drink }: { drink: BobaDrink }) {
   return (
     <Card className="gap-0 border-none bg-card/90 py-0 shadow-sm ring-1 ring-amber-900/8 transition-shadow hover:shadow-md hover:ring-amber-900/12">
       <div className="relative aspect-square w-full overflow-hidden bg-muted">
-        {drink.imageUrl ? (
-          <Image
-            src={drink.imageUrl}
-            alt={drink.name}
-            fill
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-            className="object-cover"
-          />
-        ) : (
-          <div className="flex h-full w-full flex-col items-center justify-center gap-1 border-2 border-dashed border-muted-foreground/30 text-muted-foreground">
-            <span className="text-3xl">🧋</span>
-            <span className="text-xs font-medium">Photo coming soon</span>
-          </div>
-        )}
+        <DrinkImage src={drink.imageUrl} alt={drink.name} />
       </div>
 
       <CardContent className="flex flex-col gap-3 p-6">
