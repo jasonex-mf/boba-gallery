@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import type { BobaDrink, DrinkCategory } from "@/lib/drinks";
@@ -11,7 +12,12 @@ import {
   writeFilters,
   type Filters,
 } from "@/lib/filters";
-import { getShop, type Shop, type ShopSlug } from "@/lib/shops";
+import {
+  getMenuCheckedLabel,
+  getShop,
+  type Shop,
+  type ShopSlug,
+} from "@/lib/shops";
 import { DrinkCard } from "@/components/DrinkCard";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -28,6 +34,8 @@ interface GalleryProps {
   drinks: BobaDrink[];
   categories: DrinkCategory[];
   shops: readonly Shop[];
+  /** On a shop's own page, hide the shop filter and heading. */
+  singleShop?: boolean;
 }
 
 /** Browsable drinks, with the filters kept in the URL so they can be shared. */
@@ -56,7 +64,11 @@ function UrlFilteredGallery(props: GalleryProps) {
   return (
     <GalleryView
       {...props}
-      filters={{ ...urlFilters, query }}
+      filters={{
+        ...urlFilters,
+        query,
+        shop: props.singleShop ? "All" : urlFilters.shop,
+      }}
       onFiltersChange={(changes) => {
         if (changes.query === undefined) {
           updateUrl("pushState", changes);
@@ -95,6 +107,7 @@ function GalleryView({
   drinks,
   categories,
   shops,
+  singleShop = false,
   filters,
   onFiltersChange,
 }: GalleryProps & {
@@ -121,7 +134,11 @@ function GalleryView({
             onChange={(event) =>
               onFiltersChange?.({ query: event.target.value })
             }
-            placeholder="Search drinks, ingredients, shops..."
+            placeholder={
+              singleShop
+                ? "Search drinks, ingredients..."
+                : "Search drinks, ingredients, shops..."
+            }
             className="rounded-full pl-9"
           />
         </div>
@@ -145,31 +162,33 @@ function GalleryView({
           </TabsList>
         </Tabs>
 
-        <label className="flex items-center gap-2 text-sm font-medium text-foreground/80">
-          Shop
-          <Select
-            value={filters.shop}
-            onValueChange={(value) =>
-              onFiltersChange?.({ shop: value ?? "All" })
-            }
-          >
-            <SelectTrigger className="rounded-full font-medium text-foreground">
-              <SelectValue>
-                {(value: ShopSlug | "All") =>
-                  value === "All" ? "All shops" : getShop(value).name
-                }
-              </SelectValue>
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="All">All shops</SelectItem>
-              {shops.map((shop) => (
-                <SelectItem key={shop.slug} value={shop.slug}>
-                  {shop.name}
-                </SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
-        </label>
+        {!singleShop && (
+          <label className="flex items-center gap-2 text-sm font-medium text-foreground/80">
+            Shop
+            <Select
+              value={filters.shop}
+              onValueChange={(value) =>
+                onFiltersChange?.({ shop: value ?? "All" })
+              }
+            >
+              <SelectTrigger className="rounded-full font-medium text-foreground">
+                <SelectValue>
+                  {(value: ShopSlug | "All") =>
+                    value === "All" ? "All shops" : getShop(value).name
+                  }
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="All">All shops</SelectItem>
+                {shops.map((shop) => (
+                  <SelectItem key={shop.slug} value={shop.slug}>
+                    {shop.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </label>
+        )}
       </div>
 
       {shopGroups.length === 0 ? (
@@ -181,14 +200,26 @@ function GalleryView({
           {shopGroups.map(({ shop, drinks: shopDrinks }) => (
             <section key={shop.slug} className="flex flex-col gap-5">
               <div className="flex flex-col gap-3">
-                <div className="flex items-baseline gap-3">
-                  <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground">
-                    {shop.name}
-                  </h2>
+                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  {!singleShop && (
+                    <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground">
+                      <Link
+                        href={`/shops/${shop.slug}`}
+                        className="underline-offset-4 hover:underline"
+                      >
+                        {shop.name}
+                      </Link>
+                    </h2>
+                  )}
                   <span className="text-sm font-medium text-foreground/70">
                     {shopDrinks.length}{" "}
                     {shopDrinks.length === 1 ? "drink" : "drinks"}
                   </span>
+                  {!singleShop && shop.lastVerified && (
+                    <span className="text-sm text-foreground/70">
+                      {getMenuCheckedLabel(shop)}
+                    </span>
+                  )}
                 </div>
                 <Separator />
               </div>

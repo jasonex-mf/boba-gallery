@@ -14,6 +14,9 @@ export function DrinkCard({ drink }: { drink: BobaDrink }) {
       <CardContent className="flex flex-col gap-3 p-6">
         <div className="flex flex-col gap-2">
           <div className="flex flex-wrap gap-1.5">
+            {drink.status === "seasonal" && (
+              <Badge variant="secondary">Seasonal</Badge>
+            )}
             {drink.categories.map((category) => (
               <Badge
                 key={category}

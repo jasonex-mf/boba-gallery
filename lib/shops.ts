@@ -1,3 +1,5 @@
+import { getVisibleDrinks, type BobaDrink } from "@/lib/drinks";
+
 interface ShopRecord {
   /** Used in the shop's page address, so keep it short, lowercase and stable. */
   slug: string;
@@ -43,4 +45,31 @@ const SHOPS_BY_SLUG = Object.fromEntries(
 
 export function getShop(slug: ShopSlug): Shop {
   return SHOPS_BY_SLUG[slug];
+}
+
+/** Looks up a shop from untrusted text, such as a page address. */
+export function findShop(slug: string): Shop | undefined {
+  return SHOPS.find((shop) => shop.slug === slug);
+}
+
+/** The drinks to show on a shop's page. */
+export function getShopDrinks(
+  slug: ShopSlug,
+  drinks: BobaDrink[]
+): BobaDrink[] {
+  return getVisibleDrinks(drinks).filter((drink) => drink.shopSlug === slug);
+}
+
+const monthAndYear = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  year: "numeric",
+  // Dates without a time are read as UTC, so they must be shown in UTC too.
+  timeZone: "UTC",
+});
+
+/** For example "Menu checked December 2026", or nothing if never checked. */
+export function getMenuCheckedLabel({ lastVerified }: Shop) {
+  return lastVerified
+    ? `Menu checked ${monthAndYear.format(new Date(lastVerified))}`
+    : undefined;
 }

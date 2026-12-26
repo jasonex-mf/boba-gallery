@@ -86,3 +86,51 @@ describe("Gallery filters in the URL", () => {
     expect(searchBox().value).toBe("jasmine");
   });
 });
+
+describe("Gallery shops", () => {
+  afterEach(cleanup);
+
+  test("shop headings link to the shop's page", () => {
+    renderAt("/");
+
+    expect(
+      screen.getByRole("link", { name: "Molly Tea" }).getAttribute("href")
+    ).toBe("/shops/molly-tea");
+  });
+
+  test("shows when a menu was checked, only for checked shops", () => {
+    window.history.replaceState(null, "", "/");
+    render(
+      <Gallery
+        drinks={DRINKS}
+        categories={CATEGORIES}
+        shops={SHOPS.map((shop) => ({
+          ...shop,
+          lastVerified: shop.slug === "chagee" ? "2026-12-01" : undefined,
+        }))}
+      />
+    );
+
+    expect(screen.getAllByText(/menu checked/i)).toHaveLength(1);
+    expect(screen.getByText("Menu checked December 2026")).toBeDefined();
+  });
+
+  test("a single shop's gallery has no shop filter and ignores the shop in the URL", () => {
+    window.history.replaceState(null, "", "/shops/chagee?shop=molly-tea");
+    const chageeDrinks = DRINKS.filter((drink) => drink.shopSlug === "chagee");
+    render(
+      <Gallery
+        singleShop
+        drinks={chageeDrinks}
+        categories={CATEGORIES}
+        shops={SHOPS.filter((shop) => shop.slug === "chagee")}
+      />
+    );
+
+    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(screen.queryByRole("link", { name: "Chagee" })).toBeNull();
+    for (const drink of chageeDrinks) {
+      expect(screen.getByRole("heading", { name: drink.name })).toBeDefined();
+    }
+  });
+});
