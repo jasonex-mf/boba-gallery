@@ -65,3 +65,8 @@ This checks every photo and menu link and lists two kinds of problem:
   `discontinued`.
 - **Could not check:** the website blocked the check or didn't answer. Open the
   link yourself. If it works, there is nothing to fix.
+
+GitHub also runs this check every Monday. If any links are broken, it opens or
+updates an issue called "Broken menu links", and closes it once a later check
+finds none. To run it sooner, open the repository's Actions tab, choose "Check
+menu links", and select "Run workflow".
