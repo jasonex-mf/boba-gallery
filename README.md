@@ -42,7 +42,7 @@ Copy an existing entry in `lib/drinks.ts` and change every field.
 - `menuUrl` is the official page that lists the drink.
 - `imageUrl` can be `""` if there is no photo. The card then shows "Photo coming
   soon".
-- Write the description in your own words.
+- Write the description in your own words, in 40 characters or fewer.
 
 If the photo is on a website the gallery hasn't used before, add that website to
 `images.remotePatterns` in `next.config.ts`.

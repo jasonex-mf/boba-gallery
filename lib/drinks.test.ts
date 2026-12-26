@@ -36,6 +36,14 @@ describe("drink catalog", () => {
     expect(allowedImageHosts).not.toContain(chinaHost);
   });
 
+  test("every description is 40 characters or shorter", () => {
+    const tooLong = DRINKS.filter(
+      (drink) => drink.description.length > 40
+    ).map((drink) => drink.id);
+
+    expect(tooLong).toEqual([]);
+  });
+
   test("no photo comes from a shop's test server", () => {
     const fromTestServer = DRINKS.filter(
       (drink) =>

@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "www-cos-cdn.heytea.com" },
       { protocol: "https", hostname: "prod-us-web.s3.us-west-1.amazonaws.com" },
       { protocol: "https", hostname: "www.kungfutea.com" },
+      // Happy Lemon's photos, on its website builder's servers.
+      { protocol: "https", hostname: "32221013.s21i.faiusr.com" },
       // Storyblok hosts files for many sites, so allow only Gong cha's folder.
       {
         protocol: "https",

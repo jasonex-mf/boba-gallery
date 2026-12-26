@@ -27,6 +27,12 @@ const SHOP_RECORDS = [
     lastVerified: "2026-12-25",
   },
   {
+    slug: "happy-lemon",
+    name: "Happy Lemon",
+    website: "https://www.happylemonusa.com/",
+    lastVerified: "2026-12-25",
+  },
+  {
     slug: "heytea",
     name: "HeyTea",
     website: "https://www.heytea.com/",
