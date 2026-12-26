@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Other branches checked out by FLOW.
+    ".worktrees/**",
   ]),
 ]);
 
