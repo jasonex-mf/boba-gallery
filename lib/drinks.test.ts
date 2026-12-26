@@ -23,4 +23,15 @@ describe("drink catalog", () => {
 
     expect(blocked).toEqual([]);
   });
+
+  test("has no drinks or photos from Chagee China", () => {
+    const chinaHost = "img-official-prod-cn.chagee.com";
+    const chinaDrinks = DRINKS.filter(
+      (drink) =>
+        drink.id.startsWith("chagee-cn-") || drink.imageUrl.includes(chinaHost)
+    ).map((drink) => drink.id);
+
+    expect(chinaDrinks).toEqual([]);
+    expect(allowedImageHosts).not.toContain(chinaHost);
+  });
 });
