@@ -11,8 +11,8 @@ export default function Home() {
           Boba Gallery
         </h1>
         <p className="max-w-lg text-lg font-medium leading-7 text-foreground/80">
-          A little menu of milk teas, fruit teas, and specialty drinks —
-          browse by category and find your next order.
+          Milk teas, fruit teas, and more from boba shops across the US.
+          Browse by shop or category to find your next order.
         </p>
       </div>
 
