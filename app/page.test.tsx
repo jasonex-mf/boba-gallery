@@ -3,6 +3,8 @@ import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import Home from "@/app/page";
 import { DRINKS } from "@/lib/drinks";
 
+vi.mock("next/navigation", () => import("@/test/mock-navigation"));
+
 vi.mock("@/lib/drinks", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/drinks")>();
   return {
@@ -21,6 +23,7 @@ vi.mock("@/lib/drinks", async (importOriginal) => {
 
 describe("home page", () => {
   beforeEach(() => {
+    window.history.replaceState(null, "", "/");
     render(<Home />);
   });
 

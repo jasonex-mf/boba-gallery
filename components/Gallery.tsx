@@ -1,8 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search } from "lucide-react";
 import type { BobaDrink, DrinkCategory } from "@/lib/drinks";
+import {
+  DEFAULT_FILTERS,
+  applyFilters,
+  readFilters,
+  writeFilters,
+  type Filters,
+} from "@/lib/filters";
 import { getShop, type Shop, type ShopSlug } from "@/lib/shops";
 import { DrinkCard } from "@/components/DrinkCard";
 import { Input } from "@/components/ui/input";
@@ -16,49 +24,84 @@ import {
 } from "@/components/ui/select";
 import { Separator } from "@/components/ui/separator";
 
-export function Gallery({
-  drinks,
-  categories,
-  shops,
-}: {
+interface GalleryProps {
   drinks: BobaDrink[];
   categories: DrinkCategory[];
   shops: readonly Shop[];
-}) {
-  const [activeCategory, setActiveCategory] = useState<DrinkCategory | "All">(
-    "All"
+}
+
+/** Browsable drinks, with the filters kept in the URL so they can be shared. */
+export function Gallery(props: GalleryProps) {
+  return (
+    // The URL's filters are unknown when the page is prerendered, so the
+    // prerendered HTML shows every drink.
+    <Suspense fallback={<GalleryView {...props} filters={DEFAULT_FILTERS} />}>
+      <UrlFilteredGallery {...props} />
+    </Suspense>
   );
-  const [activeShop, setActiveShop] = useState<ShopSlug | "All">("All");
-  const [query, setQuery] = useState("");
+}
 
-  const normalizedQuery = query.trim().toLowerCase();
+function UrlFilteredGallery(props: GalleryProps) {
+  const urlFilters = readFilters(useSearchParams());
+  // useSearchParams updates slightly after the URL does. Keeping the search
+  // text here as well stops fast typing from losing letters.
+  const [query, setQuery] = useState(urlFilters.query);
 
-  const filteredDrinks = drinks.filter((drink) => {
-    if (
-      activeCategory !== "All" &&
-      !drink.categories.includes(activeCategory)
-    ) {
-      return false;
-    }
-    if (activeShop !== "All" && drink.shopSlug !== activeShop) {
-      return false;
-    }
-    if (normalizedQuery) {
-      const haystack = [
-        drink.name,
-        drink.description,
-        getShop(drink.shopSlug).name,
-        ...drink.ingredients,
-        ...drink.tags,
-      ]
-        .join(" ")
-        .toLowerCase();
-      if (!haystack.includes(normalizedQuery)) {
-        return false;
-      }
-    }
-    return true;
-  });
+  useEffect(() => {
+    const restoreQuery = () => setQuery(readCurrentFilters().query);
+    window.addEventListener("popstate", restoreQuery);
+    return () => window.removeEventListener("popstate", restoreQuery);
+  }, []);
+
+  return (
+    <GalleryView
+      {...props}
+      filters={{ ...urlFilters, query }}
+      onFiltersChange={(changes) => {
+        if (changes.query === undefined) {
+          updateUrl("pushState", changes);
+        } else {
+          setQuery(changes.query);
+          // Typing shouldn't add a Back button step for every letter.
+          updateUrl("replaceState", changes);
+        }
+      }}
+    />
+  );
+}
+
+function readCurrentFilters() {
+  return readFilters(new URLSearchParams(window.location.search));
+}
+
+function updateUrl(
+  method: "pushState" | "replaceState",
+  changes: Partial<Filters>
+) {
+  const { pathname, search, hash } = window.location;
+  const params = writeFilters(new URLSearchParams(search), {
+    ...readCurrentFilters(),
+    ...changes,
+  }).toString();
+
+  window.history[method](
+    null,
+    "",
+    `${pathname}${params ? `?${params}` : ""}${hash}`
+  );
+}
+
+function GalleryView({
+  drinks,
+  categories,
+  shops,
+  filters,
+  onFiltersChange,
+}: GalleryProps & {
+  filters: Filters;
+  onFiltersChange?: (changes: Partial<Filters>) => void;
+}) {
+  const filteredDrinks = applyFilters(drinks, filters);
 
   const shopGroups = shops
     .map((shop) => ({
@@ -74,17 +117,19 @@ export function Gallery({
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="text"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            value={filters.query}
+            onChange={(event) =>
+              onFiltersChange?.({ query: event.target.value })
+            }
             placeholder="Search drinks, ingredients, shops..."
             className="rounded-full pl-9"
           />
         </div>
 
         <Tabs
-          value={activeCategory}
+          value={filters.category}
           onValueChange={(value) =>
-            setActiveCategory(value as DrinkCategory | "All")
+            onFiltersChange?.({ category: value as Filters["category"] })
           }
         >
           <TabsList className="flex-wrap justify-center bg-transparent p-0 gap-2 h-auto text-foreground">
@@ -103,8 +148,10 @@ export function Gallery({
         <label className="flex items-center gap-2 text-sm font-medium text-foreground/80">
           Shop
           <Select
-            value={activeShop}
-            onValueChange={(value) => setActiveShop(value ?? "All")}
+            value={filters.shop}
+            onValueChange={(value) =>
+              onFiltersChange?.({ shop: value ?? "All" })
+            }
           >
             <SelectTrigger className="rounded-full font-medium text-foreground">
               <SelectValue>
