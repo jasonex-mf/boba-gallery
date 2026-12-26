@@ -45,6 +45,16 @@ describe("drink catalog", () => {
     expect(wrongLength).toEqual([]);
   });
 
+  test("matcha drinks are listed under Matcha, not Milk Tea", () => {
+    const misplaced = DRINKS.filter(
+      ({ ingredients, categories }) =>
+        ingredients.some((ingredient) => /matcha/i.test(ingredient)) &&
+        (!categories.includes("Matcha") || categories.includes("Milk Tea"))
+    ).map((drink) => drink.id);
+
+    expect(misplaced).toEqual([]);
+  });
+
   test("no photo comes from a shop's test server", () => {
     const fromTestServer = DRINKS.filter(
       (drink) =>

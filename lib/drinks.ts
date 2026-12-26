@@ -135,7 +135,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "molly-white-champaca-matcha",
     name: "White Champaca Matcha",
-    categories: ["Matcha", "Milk Tea"],
+    categories: ["Matcha"],
     description: "Earthy matcha and floral white champaca tea under a layer of whipped cream.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/White-Champaca-Matcha.webp",
@@ -148,7 +148,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "molly-premium-jasmine-matcha",
     name: "Premium Jasmine Matcha",
-    categories: ["Matcha", "Milk Tea"],
+    categories: ["Matcha"],
     description: "Grassy matcha mixed with fragrant jasmine tea and topped with whipped cream.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Premium-Jasmine-Matcha.webp",
