@@ -15,7 +15,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Boba Gallery",
-  description: "A photo menu of milk teas, fruit teas, and specialty boba drinks.",
+  description:
+    "Browse milk teas, fruit teas, and specialty drinks from boba shops in the US.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

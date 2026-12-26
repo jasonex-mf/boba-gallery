@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Boba Gallery
 
-## Getting Started
+A photo gallery of drinks from boba shops in the US. Browse every drink on the
+home page, or one shop at a time at `/shops/<shop>`.
 
-First, run the development server:
+There is no database. Shops and drinks are lists in the code, updated by hand
+from each shop's official US menu.
+
+## Run it
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Before you push a change, run:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run lint
+npm test
+npm run build
+```
 
-## Learn More
+## Update a menu
 
-To learn more about Next.js, take a look at the following resources:
+1. Compare the shop's official US menu with its drinks in `lib/drinks.ts`.
+2. Add new drinks, and set each drink's `status`:
+   - `current`: on the menu now
+   - `seasonal`: on the menu for a limited time, shown with a "Seasonal" label
+   - `discontinued`: no longer sold, so hidden from the gallery
+3. Set the shop's `lastVerified` in `lib/shops.ts` to the date you checked, such
+   as `"2026-12-25"`. The site shows it as "Menu checked December 2026".
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Add a drink
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Copy an existing entry in `lib/drinks.ts` and change every field.
 
-## Deploy on Vercel
+- `id` must be unique.
+- `shopSlug` must match a shop in `lib/shops.ts`.
+- `menuUrl` is the official page that lists the drink.
+- `imageUrl` can be `""` if there is no photo. The card then shows "Photo coming
+  soon".
+- Write the description in your own words: one sentence of 50 to 90 characters
+  about the flavor and what's in it.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+If the photo is on a website the gallery hasn't used before, add that website to
+`images.remotePatterns` in `next.config.ts`. Gong cha's entry allows only one
+folder, so a photo from another folder on that website needs its own entry.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Add a shop
+
+Add the shop to `lib/shops.ts`, then add at least one of its drinks. Set
+`lastVerified` once you have checked them against the shop's menu; `npm test`
+fails without it. The shop's page and filter appear automatically.
+
+## Find broken links
+
+```bash
+node scripts/check-links.ts
+```
+
+This needs Node 24.2 or later. It checks the photo and menu links of every drink
+shown in the gallery and lists two kinds of problem:
+
+- **Broken:** the page or photo is gone. Find the new link on the shop's website
+  and update `lib/drinks.ts`. If the drink is gone too, set its `status` to
+  `discontinued`.
+- **Could not check:** the website blocked the check, had an error or didn't
+  answer. Open the link yourself. If it works, there is nothing to fix.
+
+Nothing runs this for you, so it's worth running whenever you update a menu.
