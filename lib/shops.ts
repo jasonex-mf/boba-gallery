@@ -18,16 +18,31 @@ const SHOP_RECORDS = [
     slug: "chagee",
     name: "Chagee",
     website: "https://www.chagee.us/",
+    lastVerified: "2026-12-25",
+  },
+  {
+    slug: "gong-cha",
+    name: "Gong cha",
+    website: "https://www.gong-cha.com/usa/us-en",
+    lastVerified: "2026-12-25",
   },
   {
     slug: "heytea",
     name: "HeyTea",
     website: "https://www.heytea.com/",
+    lastVerified: "2026-12-25",
+  },
+  {
+    slug: "kung-fu-tea",
+    name: "Kung Fu Tea",
+    website: "https://www.kungfutea.com/",
+    lastVerified: "2026-12-25",
   },
   {
     slug: "molly-tea",
     name: "Molly Tea",
     website: "https://usa.mollytea.com/",
+    lastVerified: "2026-12-25",
   },
 ] as const satisfies readonly ShopRecord[];
 

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { DRINKS, getVisibleDrinks } from "@/lib/drinks";
-import { SHOPS } from "@/lib/shops";
+import { SHOPS, getShopDrinks } from "@/lib/shops";
 import nextConfig from "@/next.config";
 
 const allowedImageHosts = (nextConfig.images?.remotePatterns ?? []).map(
@@ -36,6 +36,15 @@ describe("drink catalog", () => {
     expect(allowedImageHosts).not.toContain(chinaHost);
   });
 
+  test("no photo comes from a shop's test server", () => {
+    const fromTestServer = DRINKS.filter(
+      (drink) =>
+        drink.imageUrl && /\btest\b/.test(new URL(drink.imageUrl).hostname)
+    ).map((drink) => drink.id);
+
+    expect(fromTestServer).toEqual([]);
+  });
+
   test("every drink belongs to a known shop", () => {
     const slugs: string[] = SHOPS.map((shop) => shop.slug);
     const orphans = DRINKS.filter(
@@ -47,6 +56,24 @@ describe("drink catalog", () => {
 });
 
 describe("shops", () => {
+  test("every shop has at least one drink to show", () => {
+    const empty = SHOPS.filter(
+      (shop) => getShopDrinks(shop.slug, DRINKS).length === 0
+    ).map((shop) => shop.slug);
+
+    expect(empty).toEqual([]);
+  });
+
+  test("every shop has a real menu check date that is not in the future", () => {
+    for (const { slug, lastVerified } of SHOPS) {
+      expect(lastVerified, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      const date = new Date(lastVerified!);
+      // Catches dates that don't exist, such as February 30.
+      expect(date.toISOString().slice(0, 10), slug).toBe(lastVerified);
+      expect(date.getTime(), slug).toBeLessThanOrEqual(Date.now());
+    }
+  });
+
   test("slugs are unique and safe to use in a URL", () => {
     const slugs = SHOPS.map((shop) => shop.slug);
 

@@ -12,8 +12,15 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "usa.mollytea.com" },
-      { protocol: "https", hostname: "www-test-cos-cdn.test.heytea.com" },
+      { protocol: "https", hostname: "www-cos-cdn.heytea.com" },
       { protocol: "https", hostname: "prod-us-web.s3.us-west-1.amazonaws.com" },
+      { protocol: "https", hostname: "www.kungfutea.com" },
+      // Storyblok hosts files for many sites, so allow only Gong cha's folder.
+      {
+        protocol: "https",
+        hostname: "a.storyblok.com",
+        pathname: "/f/287879189776283/**",
+      },
     ],
   },
 };

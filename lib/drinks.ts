@@ -43,7 +43,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["floral", "fragrant"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-osmanthus-milk-tea",
@@ -56,7 +56,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["floral", "honeyed"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-white-champaca-milk-tea",
@@ -69,7 +69,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["floral", "mountain tea"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-gardenia-milk-tea",
@@ -83,7 +83,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["floral", "high-altitude"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-snowy-dancong",
@@ -95,7 +95,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["oolong", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-snowy-gardenia",
@@ -107,7 +107,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["floral", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-snowy-jasmine",
@@ -119,7 +119,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["floral", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-snowy-peach-oolong",
@@ -132,7 +132,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["peach", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-white-champaca-matcha",
@@ -145,7 +145,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["matcha", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-premium-jasmine-matcha",
@@ -158,7 +158,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["matcha", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-pistachio-jasmine-coconut",
@@ -171,7 +171,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["nutty", "coconut"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-pistachio-white-champaca-coconut",
@@ -185,7 +185,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["nutty", "coconut"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-gardenia-iced-tea",
@@ -197,7 +197,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["floral", "no dairy"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-premium-jasmine-iced-tea",
@@ -210,7 +210,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["floral", "no dairy"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-jasmine-mango-smoothie",
@@ -223,7 +223,63 @@ export const DRINKS: BobaDrink[] = [
     tags: ["fruity", "smoothie"],
     status: "current",
     shopSlug: "molly-tea",
-    menuUrl:"https://usa.mollytea.com/product-categories/",
+    menuUrl: "https://usa.mollytea.com/product-categories/",
+  },
+  {
+    id: "molly-white-champaca-oolong-milk-tea",
+    name: "White Champaca Oolong Milk Tea",
+    categories: ["Milk Tea"],
+    description:
+      "Jinxuan oolong scented with white champaca, with a floral start and a soft, milky finish.",
+    imageUrl:
+      "https://usa.mollytea.com/wp-content/uploads/2025/07/White-Champaca-Oolong-Milk-Tea.webp",
+    ingredients: ["Jinxuan oolong tea", "White champaca flower", "Milk"],
+    tags: ["floral", "oolong"],
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl: "https://usa.mollytea.com/product-categories/page/2/",
+  },
+  {
+    id: "molly-dancong-oolong-milk-tea",
+    name: "DanCong Oolong Milk Tea",
+    categories: ["Milk Tea"],
+    description:
+      "Mountain-grown Fenghuang oolong with milk: full-bodied, mellow, and floral to the last sip.",
+    imageUrl:
+      "https://usa.mollytea.com/wp-content/uploads/2025/07/DanCong-Oolong-Milk-Tea.png",
+    ingredients: ["DanCong oolong tea", "Milk"],
+    tags: ["floral", "oolong"],
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl: "https://usa.mollytea.com/product-categories/page/2/",
+  },
+  {
+    id: "molly-gardenia-oolong-milk-tea",
+    name: "Gardenia Oolong Milk Tea",
+    categories: ["Milk Tea"],
+    description:
+      "A light blend of Jinxuan oolong, gardenia-scented green tea, and milk.",
+    imageUrl:
+      "https://usa.mollytea.com/wp-content/uploads/2025/07/Gardenia-Oolong-Milk-Tea.webp",
+    ingredients: ["Jinxuan oolong tea", "Gardenia Maofeng tea", "Milk"],
+    tags: ["floral", "light"],
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl: "https://usa.mollytea.com/product-categories/page/2/",
+  },
+  {
+    id: "molly-peach-tieguanyin-oolong-milk-tea",
+    name: "Peach Tieguanyin Oolong Milk Tea",
+    categories: ["Milk Tea"],
+    description:
+      "Aged Tieguanyin oolong with peach and milk, balancing ripe fruit with a toasty tea flavor.",
+    imageUrl:
+      "https://usa.mollytea.com/wp-content/uploads/2025/07/Peach-Tieguanyin-Oolong-Milk-Tea.png",
+    ingredients: ["Tieguanyin oolong tea", "Peach", "Milk"],
+    tags: ["peach", "toasty"],
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl: "https://usa.mollytea.com/product-categories/page/2/",
   },
   {
     id: "heytea-king-jasmine-guava",
@@ -232,12 +288,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "Our first teamix. Nine-scented spring jasmine tea, crafted with over 5,000 fresh jasmine blossoms for every 500g of tea, with no artificial flavor. Blended with red guava and real milk, topped with our handcrafted in-house guava cloud.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/4d2ea5cf-e5e0-487f-a2c2-77bdb1fac8f5.png",
+      "https://www-cos-cdn.heytea.com/images/2026/06/4d2ea5cf-e5e0-487f-a2c2-77bdb1fac8f5.png",
     ingredients: ["Jasmine tea", "Red guava", "Guava cloud"],
     tags: ["jasmine", "guava"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-golden-oolong-yuzu",
@@ -246,12 +302,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "A refreshing teamix. Golden oolong tea brings delicate orchid notes, balanced by the bright sweetness of yuzu. A touch of dried lemon adds a fragrant finish.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/fce25e65-c92e-4d70-be35-80fe731cd3f1.png",
+      "https://www-cos-cdn.heytea.com/images/2026/06/fce25e65-c92e-4d70-be35-80fe731cd3f1.png",
     ingredients: ["Golden oolong tea", "Yuzu", "Dried lemon"],
     tags: ["oolong", "citrus"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-longjing-cheese-milk-tea",
@@ -260,12 +316,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "Hand-picked fresh Longjing tea buds blended with roasted buckwheat, paired with salted cheese cream and a light cheese cloud. Nutty, savory, and refreshingly bright.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/07/853b8ed2-0aa8-4251-857e-3f7f6226bfa8.png",
+      "https://www-cos-cdn.heytea.com/images/2026/07/853b8ed2-0aa8-4251-857e-3f7f6226bfa8.png",
     ingredients: ["Longjing tea", "Roasted buckwheat", "Salted cheese cream", "Cheese cloud"],
     tags: ["nutty", "savory"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-yingde-cheese-milk-tea",
@@ -274,12 +330,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "Crafted with whole-leaf Yingde black tea from Guangdong, one of the world's renowned black tea origins. Paired with our handcrafted in-house salted cheese cream and topped with our original cheese cloud.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/803c4774-9508-4c70-aac8-d881b2debbbd.png",
+      "https://www-cos-cdn.heytea.com/images/2026/06/803c4774-9508-4c70-aac8-d881b2debbbd.png",
     ingredients: ["Yingde black tea", "Salted cheese cream", "Cheese cloud"],
     tags: ["black tea", "cheese cloud"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-mochi-yingde-black-milk-tea",
@@ -288,12 +344,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "From Yingde, Guangdong — the \"hometown of black tea.\" Brewed with large whole-leaf black tea for floral honeyed notes, layered with hand-made cheese mochi and glutinous rice.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/f00abbe6-a0d1-42b1-83e7-7bb72288cd3f.png",
+      "https://www-cos-cdn.heytea.com/images/2026/08/cd4503ff-6d6c-41fb-8f81-148769d29f05.webp",
     ingredients: ["Yingde black tea", "Cheese mochi", "Glutinous rice"],
     tags: ["mochi", "black tea"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-jasmine-milk-tea",
@@ -302,12 +358,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "A customised jasmine tea base, scented with 3,000 jasmine flowers per 500g, blended with real milk, no artificial creamer. Naturally floral with a light, refreshing taste.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/08f654c1-2d26-4a08-a448-bbe8ea755cf8.png",
+      "https://www-cos-cdn.heytea.com/images/2026/08/eae33770-ff7e-46ad-9abb-2dd859f79271.webp",
     ingredients: ["Jasmine tea"],
     tags: ["floral", "light"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-kale-boost-tea",
@@ -316,12 +372,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "The \"super food\" kale is 100% freshly pressed, with no added concentrate. Enhanced with chia seeds for a light, refreshing experience.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/9e06051b-d01b-4e32-83f6-e5d59b40d4d9.png",
+      "https://www-cos-cdn.heytea.com/images/2026/08/97b258a2-d3ce-4b1a-a3c3-aaa2cc4306d3.webp",
     ingredients: ["Kale juice", "Chia seeds"],
     tags: ["healthy", "green"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-triple-supreme-matcha-latte",
@@ -330,12 +386,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "1000 mesh+ matcha is blended into our original cheese cloud to create the matcha cloud, layered over freshly hand-whipped matcha mochi and handcrafted matcha jelly.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/953e9288-dbe8-4a47-bc60-2bb266407540.png",
+      "https://www-cos-cdn.heytea.com/images/2026/08/77232750-34f2-4659-ae4e-38b4361e6b2e.webp",
     ingredients: ["Matcha", "Cheese cloud", "Matcha mochi", "Matcha jelly"],
     tags: ["matcha", "mochi"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-coconut-mango-boom",
@@ -344,12 +400,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "Freshly cut mango blended with coconut milk, complemented by freshly cooked handcrafted sago and coconut milk jelly.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/a65901c6-d676-42a9-aaef-14e781fa5755.png",
+      "https://www-cos-cdn.heytea.com/images/2026/08/caa9922e-ba14-4768-9a76-ab19384a4799.webp",
     ingredients: ["Mango", "Coconut milk", "Sago", "Coconut milk jelly"],
     tags: ["tropical", "mango"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-crisp-grape-boom",
@@ -358,12 +414,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "Fresh grapes, gently crushed to release their juice, are paired with a jasmine tea base.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/c9b0935c-d84e-4a57-b6d4-7d331c88887e.png",
+      "https://www-cos-cdn.heytea.com/images/2026/08/324bfd88-0c98-473d-81c7-6e882279409d.webp",
     ingredients: ["Fresh grapes", "Jasmine tea"],
     tags: ["grape", "jasmine"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "heytea-supreme-brown-sugar-bobo-milk-tea",
@@ -372,12 +428,12 @@ export const DRINKS: BobaDrink[] = [
     description:
       "Made from tapioca naturally aged for 270 days, the brown sugar bobo is handcrafted and slow-cooked for 65 minutes daily, then paired with our classic black tea latte.",
     imageUrl:
-      "https://www-test-cos-cdn.test.heytea.com/images/2026/06/a516729b-d0e0-43bc-a900-311f697ea5d4.png",
+      "https://www-cos-cdn.heytea.com/images/2026/08/3e6ca30a-09d1-4c2a-a2b6-98beac5b1207.webp",
     ingredients: ["Aged tapioca", "Brown sugar", "Black tea latte"],
     tags: ["brown sugar", "bobo"],
     status: "current",
     shopSlug: "heytea",
-    menuUrl:"https://www.heytea.com/products",
+    menuUrl: "https://www.heytea.com/products",
   },
   {
     id: "chagee-boya-tea-latte-jasmine-green",
@@ -391,7 +447,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["jasmine", "bestseller"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-peach-oolong-tea-latte",
@@ -405,7 +461,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["peach", "oolong"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-amber-oolong-tea-latte",
@@ -419,7 +475,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["roasted", "caramel"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-roasted-black-tea-latte",
@@ -433,7 +489,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["smoky", "bold"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-ceylon-black-tea-latte",
@@ -447,7 +503,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["citrus", "honeyed"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-jasmine-green-pure-tea",
@@ -461,7 +517,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["jasmine", "no dairy"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-peach-oolong-pure-tea",
@@ -475,7 +531,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["peach", "no dairy"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-amber-oolong-pure-tea",
@@ -489,7 +545,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["roasted", "no dairy"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-roasted-black-pure-tea",
@@ -503,7 +559,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["smoky", "no dairy"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-ceylon-black-pure-tea",
@@ -517,7 +573,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["citrus", "no dairy"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-matcha-latte",
@@ -531,7 +587,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["matcha", "creamy"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Matcha?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Matcha?autoscroll=lists",
   },
   {
     id: "chagee-jasmine-green-matcha-latte",
@@ -545,7 +601,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["matcha", "jasmine"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Matcha?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Matcha?autoscroll=lists",
   },
   {
     id: "chagee-peach-oolong-matcha-latte",
@@ -559,7 +615,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["matcha", "peach"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Matcha?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Matcha?autoscroll=lists",
   },
   {
     id: "chagee-jasmine-green-citrus-teafresher",
@@ -573,7 +629,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["citrus", "jasmine"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
   },
   {
     id: "chagee-matcha-citrus-teafresher",
@@ -587,7 +643,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["citrus", "matcha"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Matcha?autoscroll=lists",
   },
   {
     id: "chagee-peach-oolong-citrus-teafresher",
@@ -601,7 +657,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["citrus", "peach"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
   },
   {
     id: "chagee-roasted-black-citrus-teafresher",
@@ -615,7 +671,7 @@ export const DRINKS: BobaDrink[] = [
     tags: ["citrus", "bold"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
   },
   {
     id: "chagee-daydream",
@@ -629,7 +685,296 @@ export const DRINKS: BobaDrink[] = [
     tags: ["caramel", "blended"],
     status: "current",
     shopSlug: "chagee",
-    menuUrl:"https://www.chagee.us/product/Blended%20Teas?autoscroll=lists",
+    menuUrl: "https://www.chagee.us/product/Blended%20Teas?autoscroll=lists",
+  },
+  {
+    id: "gong-cha-brown-sugar-black-milk-tea-with-pearl",
+    name: "Brown Sugar Black Milk Tea with Pearl",
+    categories: ["Milk Tea"],
+    description:
+      "Black milk tea sweetened with rich brown sugar and served with chewy tapioca pearls.",
+    imageUrl:
+      "https://a.storyblok.com/f/287879189776283/420x784/2832af55d9/06-brown-sugar-black-milk-tea-with-pearl-420x784.png",
+    ingredients: ["Black milk tea", "Brown sugar", "Pearls"],
+    tags: ["brown sugar", "chewy"],
+    status: "current",
+    shopSlug: "gong-cha",
+    menuUrl: "https://www.gong-cha.com/usa/us-en/our-products",
+  },
+  {
+    id: "gong-cha-brown-sugar-oolong-milk-tea",
+    name: "Brown Sugar Oolong Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Oolong milk tea with the deep, caramel-like sweetness of brown sugar.",
+    imageUrl:
+      "https://a.storyblok.com/f/287879189776283/420x784/b8ff0b5dd0/77-brown-sugar-oolong-milk-tea.png",
+    ingredients: ["Oolong milk tea", "Brown sugar"],
+    tags: ["brown sugar", "oolong"],
+    status: "current",
+    shopSlug: "gong-cha",
+    menuUrl: "https://www.gong-cha.com/usa/us-en/our-products",
+  },
+  {
+    id: "gong-cha-panda-black-milk-tea",
+    name: "Panda Black Milk Tea",
+    categories: ["Milk Tea"],
+    description:
+      "Black milk tea with a mix of black and white pearls for two kinds of chew.",
+    imageUrl:
+      "https://a.storyblok.com/f/287879189776283/420x784/d089f6b90a/177-panda-black-milk-tea.png",
+    ingredients: ["Black milk tea", "Pearls", "White pearls"],
+    tags: ["chewy", "classic"],
+    status: "current",
+    shopSlug: "gong-cha",
+    menuUrl: "https://www.gong-cha.com/usa/us-en/our-products",
+  },
+  {
+    id: "gong-cha-earl-grey-milk-tea-with-3-js",
+    name: "Earl Grey Milk Tea with 3 J's",
+    categories: ["Milk Tea"],
+    description:
+      "Citrusy Earl Grey milk tea loaded with pearls, white pearls, and coconut jelly.",
+    imageUrl:
+      "https://a.storyblok.com/f/287879189776283/420x784/6388982653/182-earlgrey-milk-tea-with-3js.png",
+    ingredients: ["Earl Grey milk tea", "Pearls", "White pearls", "Coconut jelly"],
+    tags: ["earl grey", "chewy"],
+    status: "current",
+    shopSlug: "gong-cha",
+    menuUrl: "https://www.gong-cha.com/usa/us-en/our-products",
+  },
+  {
+    id: "gong-cha-caramel-black-milk-tea",
+    name: "Caramel Black Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Black tea and milk rounded out with buttery caramel.",
+    imageUrl:
+      "https://a.storyblok.com/f/287879189776283/420x784/4fd363e16b/181-caramel-black-milk-tea.png",
+    ingredients: ["Black tea", "Milk", "Caramel"],
+    tags: ["caramel", "creamy"],
+    status: "current",
+    shopSlug: "gong-cha",
+    menuUrl: "https://www.gong-cha.com/usa/us-en/our-products",
+  },
+  {
+    id: "gong-cha-oolong-milk-tea",
+    name: "Oolong Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Roasted oolong softened with a creamy base.",
+    imageUrl:
+      "https://a.storyblok.com/f/287879189776283/420x784/b623a8347b/13-oolong-milk-tea.png",
+    ingredients: ["Roasted oolong tea"],
+    tags: ["oolong", "roasted"],
+    status: "current",
+    shopSlug: "gong-cha",
+    menuUrl: "https://www.gong-cha.com/usa/us-en/our-products",
+  },
+  {
+    id: "gong-cha-strawberry-green-milk-tea",
+    name: "Strawberry Green Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Light green milk tea with sweet strawberry flavor.",
+    imageUrl:
+      "https://a.storyblok.com/f/287879189776283/420x784/7fc327a453/152-strawberry-green-milk-tea.png",
+    ingredients: ["Green milk tea", "Strawberry flavor"],
+    tags: ["strawberry", "light"],
+    status: "current",
+    shopSlug: "gong-cha",
+    menuUrl: "https://www.gong-cha.com/usa/us-en/our-products",
+  },
+  {
+    id: "gong-cha-winter-melon-milk-tea",
+    name: "Winter Melon Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Floral Alishan tea with milk and mellow winter melon syrup.",
+    imageUrl:
+      "https://a.storyblok.com/f/287879189776283/420x784/84991e534f/116-winter-melon-black-tea.png",
+    ingredients: ["Alishan tea", "Winter melon syrup"],
+    tags: ["winter melon", "floral"],
+    status: "current",
+    shopSlug: "gong-cha",
+    menuUrl: "https://www.gong-cha.com/usa/us-en/our-products",
+  },
+  {
+    id: "kung-fu-tea-kung-fu-milk-tea",
+    name: "Kung Fu Milk Tea",
+    categories: ["Milk Tea"],
+    description: "The shop's signature: creamy, lightly sweet Earl Grey milk tea.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-kung-fu-milk-tea.jpg",
+    ingredients: ["Earl Grey tea", "Milk powder", "Cane sugar"],
+    tags: ["classic", "earl grey"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#milk-tea",
+  },
+  {
+    id: "kung-fu-tea-thai-milk-tea",
+    name: "Thai Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Spiced Thai tea with a creamy finish, sweetened with cane sugar.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-thai-milk-tea.jpg",
+    ingredients: ["Thai milk tea", "Cane sugar"],
+    tags: ["thai tea", "spiced"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#milk-tea",
+  },
+  {
+    id: "kung-fu-tea-taro-milk-tea",
+    name: "Taro Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Sweet, nutty taro blended into Earl Grey milk tea.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/11/kung-fu-tea-taro-milk-tea.jpg",
+    ingredients: ["Taro", "Earl Grey tea", "Milk powder"],
+    tags: ["taro", "nutty"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#milk-tea",
+  },
+  {
+    id: "kung-fu-tea-oolong-milk-tea",
+    name: "Oolong Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Smooth oolong tea with a simple, creamy base.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-oolong-milk-tea.jpg",
+    ingredients: ["Oolong tea", "Milk powder"],
+    tags: ["oolong", "classic"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#milk-tea",
+  },
+  {
+    id: "kung-fu-tea-coconut-milk-tea",
+    name: "Coconut Milk Tea",
+    categories: ["Milk Tea"],
+    description: "Earl Grey milk tea with a tropical coconut flavor.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-coconut-milk-tea.jpg",
+    ingredients: ["Coconut", "Earl Grey tea", "Milk powder"],
+    tags: ["coconut", "tropical"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#milk-tea",
+  },
+  {
+    id: "kung-fu-tea-mango-green-tea",
+    name: "Mango Green Tea",
+    categories: ["Fruit Tea"],
+    description: "Jasmine green tea with juicy mango and mango jelly.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/11/kung-fu-tea-mango-green-tea.jpg",
+    ingredients: ["Mango", "Jasmine green tea", "Mango jelly"],
+    tags: ["mango", "jasmine"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#punch",
+  },
+  {
+    id: "kung-fu-tea-passion-fruit-green-tea",
+    name: "Passion Fruit Green Tea",
+    categories: ["Fruit Tea"],
+    description: "Tangy passion fruit over fragrant jasmine green tea.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-passion-fruit-green-tea.jpg",
+    ingredients: ["Passion fruit", "Jasmine green tea"],
+    tags: ["passion fruit", "tangy"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#punch",
+  },
+  {
+    id: "kung-fu-tea-strawberry-lemonade",
+    name: "Strawberry Lemonade",
+    categories: ["Specialty"],
+    description: "Caffeine-free lemonade with sweet strawberry.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-strawberry-lemonade.jpg",
+    ingredients: ["Strawberry", "Lemonade"],
+    tags: ["strawberry", "caffeine-free"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#punch",
+  },
+  {
+    id: "kung-fu-tea-honey-green-tea",
+    name: "Honey Green Tea",
+    categories: ["Pure Tea"],
+    description: "Jasmine green tea gently sweetened with honey.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-honey-green-tea.jpg",
+    ingredients: ["Jasmine green tea", "Honey"],
+    tags: ["honey", "light"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#classic",
+  },
+  {
+    id: "kung-fu-tea-winter-melon-tea",
+    name: "Winter Melon Tea",
+    categories: ["Specialty"],
+    description: "A caffeine-free winter melon drink with a mellow sweetness.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-winter-melon-tea.jpg",
+    ingredients: ["Winter melon"],
+    tags: ["winter melon", "caffeine-free"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#classic",
+  },
+  {
+    id: "kung-fu-tea-taro-slush",
+    name: "Taro Slush",
+    categories: ["Specialty"],
+    description: "Creamy taro blended with ice, with no caffeine.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-taro-slush.jpg",
+    ingredients: ["Taro", "Milk powder", "Cane sugar", "Ice"],
+    tags: ["taro", "blended"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#slush",
+  },
+  {
+    id: "kung-fu-tea-cocoa-cream-wow",
+    name: "Cocoa Cream Wow",
+    categories: ["Specialty"],
+    description: "Fresh milk with freshly cooked brown sugar boba, and no caffeine.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-cocoa-cream-wow.jpg",
+    ingredients: ["Fresh milk", "Brown sugar boba"],
+    tags: ["brown sugar", "chewy"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#milk-strike",
+  },
+  {
+    id: "kung-fu-tea-matcha-milk",
+    name: "Matcha Milk",
+    categories: ["Matcha"],
+    description: "Japanese matcha with lactose-free milk.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-matcha-milk.jpg",
+    ingredients: ["Matcha", "Lactose-free milk"],
+    tags: ["matcha", "creamy"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#milk-strike",
+  },
+  {
+    id: "kung-fu-tea-strawberry-matcha-cream",
+    name: "Strawberry Matcha Cream",
+    categories: ["Matcha"],
+    description: "Strawberry milk under a creamy layer of matcha.",
+    imageUrl:
+      "https://www.kungfutea.com/wp-content/uploads/2026/10/kung-fu-tea-strawberry-matcha-cream.jpg",
+    ingredients: ["Strawberry", "Milk", "Matcha milk cap"],
+    tags: ["strawberry", "matcha"],
+    status: "current",
+    shopSlug: "kung-fu-tea",
+    menuUrl: "https://www.kungfutea.com/our-drinks/#milk-strike",
   },
 ];
 
