@@ -1,5 +1,6 @@
 import { describe, expect, test } from "vitest";
-import { DRINKS } from "@/lib/drinks";
+import { DRINKS, getVisibleDrinks } from "@/lib/drinks";
+import { SHOPS } from "@/lib/shops";
 import nextConfig from "@/next.config";
 
 const allowedImageHosts = (nextConfig.images?.remotePatterns ?? []).map(
@@ -33,5 +34,38 @@ describe("drink catalog", () => {
 
     expect(chinaDrinks).toEqual([]);
     expect(allowedImageHosts).not.toContain(chinaHost);
+  });
+
+  test("every drink belongs to a known shop", () => {
+    const slugs: string[] = SHOPS.map((shop) => shop.slug);
+    const orphans = DRINKS.filter(
+      (drink) => !slugs.includes(drink.shopSlug)
+    ).map((drink) => drink.id);
+
+    expect(orphans).toEqual([]);
+  });
+});
+
+describe("shops", () => {
+  test("slugs are unique and safe to use in a URL", () => {
+    const slugs = SHOPS.map((shop) => shop.slug);
+
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const slug of slugs) {
+      expect(slug).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
+  });
+});
+
+describe("getVisibleDrinks", () => {
+  test("drops discontinued drinks and keeps current and seasonal ones", () => {
+    const [drink] = DRINKS;
+    const visible = getVisibleDrinks([
+      { ...drink, id: "current", status: "current" },
+      { ...drink, id: "seasonal", status: "seasonal" },
+      { ...drink, id: "discontinued", status: "discontinued" },
+    ]);
+
+    expect(visible.map(({ id }) => id)).toEqual(["current", "seasonal"]);
   });
 });

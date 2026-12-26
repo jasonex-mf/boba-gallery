@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { BobaDrink } from "@/lib/drinks";
+import { getShop } from "@/lib/shops";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 
@@ -66,12 +67,12 @@ export function DrinkCard({ drink }: { drink: BobaDrink }) {
         </div>
 
         <a
-          href={drink.shopUrl}
+          href={drink.menuUrl}
           target="_blank"
           rel="noopener noreferrer"
           className="text-xs font-medium text-muted-foreground/70 hover:text-foreground hover:underline"
         >
-          via {drink.shop}
+          via {getShop(drink.shopSlug).name}
         </a>
       </CardContent>
     </Card>

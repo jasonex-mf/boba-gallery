@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Search } from "lucide-react";
 import type { BobaDrink, DrinkCategory } from "@/lib/drinks";
+import { getShop, type Shop, type ShopSlug } from "@/lib/shops";
 import { DrinkCard } from "@/components/DrinkCard";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -22,12 +23,12 @@ export function Gallery({
 }: {
   drinks: BobaDrink[];
   categories: DrinkCategory[];
-  shops: string[];
+  shops: readonly Shop[];
 }) {
   const [activeCategory, setActiveCategory] = useState<DrinkCategory | "All">(
     "All"
   );
-  const [activeShop, setActiveShop] = useState<string>("All");
+  const [activeShop, setActiveShop] = useState<ShopSlug | "All">("All");
   const [query, setQuery] = useState("");
 
   const normalizedQuery = query.trim().toLowerCase();
@@ -39,14 +40,14 @@ export function Gallery({
     ) {
       return false;
     }
-    if (activeShop !== "All" && drink.shop !== activeShop) {
+    if (activeShop !== "All" && drink.shopSlug !== activeShop) {
       return false;
     }
     if (normalizedQuery) {
       const haystack = [
         drink.name,
         drink.description,
-        drink.shop,
+        getShop(drink.shopSlug).name,
         ...drink.ingredients,
         ...drink.tags,
       ]
@@ -62,7 +63,7 @@ export function Gallery({
   const shopGroups = shops
     .map((shop) => ({
       shop,
-      drinks: filteredDrinks.filter((drink) => drink.shop === shop),
+      drinks: filteredDrinks.filter((drink) => drink.shopSlug === shop.slug),
     }))
     .filter((group) => group.drinks.length > 0);
 
@@ -106,13 +107,17 @@ export function Gallery({
             onValueChange={(value) => setActiveShop(value ?? "All")}
           >
             <SelectTrigger className="rounded-full font-medium text-foreground">
-              <SelectValue />
+              <SelectValue>
+                {(value: ShopSlug | "All") =>
+                  value === "All" ? "All shops" : getShop(value).name
+                }
+              </SelectValue>
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="All">All shops</SelectItem>
               {shops.map((shop) => (
-                <SelectItem key={shop} value={shop}>
-                  {shop}
+                <SelectItem key={shop.slug} value={shop.slug}>
+                  {shop.name}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -127,11 +132,11 @@ export function Gallery({
       ) : (
         <div className="flex w-full flex-col gap-12">
           {shopGroups.map(({ shop, drinks: shopDrinks }) => (
-            <section key={shop} className="flex flex-col gap-5">
+            <section key={shop.slug} className="flex flex-col gap-5">
               <div className="flex flex-col gap-3">
                 <div className="flex items-baseline gap-3">
                   <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground">
-                    {shop}
+                    {shop.name}
                   </h2>
                   <span className="text-sm font-medium text-foreground/70">
                     {shopDrinks.length}{" "}

@@ -1,4 +1,5 @@
-import { CATEGORIES, DRINKS, SHOPS } from "@/lib/drinks";
+import { CATEGORIES, DRINKS, getVisibleDrinks } from "@/lib/drinks";
+import { SHOPS } from "@/lib/shops";
 import { Gallery } from "@/components/Gallery";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -38,7 +39,11 @@ export default function Home() {
           </p>
         </div>
 
-        <Gallery drinks={DRINKS} categories={CATEGORIES} shops={SHOPS} />
+        <Gallery
+          drinks={getVisibleDrinks(DRINKS)}
+          categories={CATEGORIES}
+          shops={SHOPS}
+        />
       </main>
     </div>
   );

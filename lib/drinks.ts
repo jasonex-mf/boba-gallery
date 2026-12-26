@@ -1,3 +1,5 @@
+import type { ShopSlug } from "@/lib/shops";
+
 export type DrinkCategory =
   | "Milk Tea"
   | "Latte"
@@ -5,6 +7,9 @@ export type DrinkCategory =
   | "Pure Tea"
   | "Matcha"
   | "Specialty";
+
+/** Discontinued drinks stay in the data but are hidden from visitors. */
+export type DrinkStatus = "current" | "seasonal" | "discontinued";
 
 export interface BobaDrink {
   id: string;
@@ -17,10 +22,12 @@ export interface BobaDrink {
   ingredients: string[];
   /** Short flavor tags shown as chips on the card. */
   tags: string[];
-  /** Shop this drink is sourced from. */
-  shop: string;
-  /** Link to the shop's menu/site. */
-  shopUrl: string;
+  /** Whether the shop's US menu currently offers it. */
+  status: DrinkStatus;
+  /** Shop that sells this drink, from lib/shops.ts. */
+  shopSlug: ShopSlug;
+  /** Link to the menu page that lists this drink. */
+  menuUrl: string;
 }
 
 export const DRINKS: BobaDrink[] = [
@@ -34,8 +41,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Premium-Jasmine-Milk-Tea.png",
     ingredients: ["Jasmine tea", "Sugar"],
     tags: ["floral", "fragrant"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-osmanthus-milk-tea",
@@ -46,8 +54,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Osmanthus-Milk-Tea-1.png",
     ingredients: ["Longjing green tea", "Osmanthus flower"],
     tags: ["floral", "honeyed"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-white-champaca-milk-tea",
@@ -58,8 +67,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/White-Champaca-Milk-Tea.png",
     ingredients: ["Mengding mountain tea", "White champaca flower"],
     tags: ["floral", "mountain tea"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-gardenia-milk-tea",
@@ -71,8 +81,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Gardenia-Milk-Tea.png",
     ingredients: ["Sichuan green tea", "Gardenia flower"],
     tags: ["floral", "high-altitude"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-snowy-dancong",
@@ -82,8 +93,9 @@ export const DRINKS: BobaDrink[] = [
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-DanCong.png",
     ingredients: ["Dan Cong oolong tea", "Snowy whipped cream"],
     tags: ["oolong", "whipped cream"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-snowy-gardenia",
@@ -93,8 +105,9 @@ export const DRINKS: BobaDrink[] = [
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Gardenia.png",
     ingredients: ["Gardenia-infused tea", "Snowy whipped cream"],
     tags: ["floral", "whipped cream"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-snowy-jasmine",
@@ -104,8 +117,9 @@ export const DRINKS: BobaDrink[] = [
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Jasmine.png",
     ingredients: ["Jasmine tea", "Snowy whipped cream"],
     tags: ["floral", "whipped cream"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-snowy-peach-oolong",
@@ -116,8 +130,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Peach-Oolong-1.png",
     ingredients: ["Peach oolong tea", "Snowy whipped cream"],
     tags: ["peach", "whipped cream"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-white-champaca-matcha",
@@ -128,8 +143,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/White-Champaca-Matcha.webp",
     ingredients: ["Matcha", "White champaca tea", "Snowy whipped cream"],
     tags: ["matcha", "whipped cream"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-premium-jasmine-matcha",
@@ -140,8 +156,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Premium-Jasmine-Matcha.webp",
     ingredients: ["Matcha", "Jasmine tea", "Snowy whipped cream"],
     tags: ["matcha", "whipped cream"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-pistachio-jasmine-coconut",
@@ -152,8 +169,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Pistachio-Jasmine-Coconut.webp",
     ingredients: ["Jasmine tea", "Pistachio", "Coconut", "Snowy whipped cream"],
     tags: ["nutty", "coconut"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-pistachio-white-champaca-coconut",
@@ -165,8 +183,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Pistachio-White-Champaca-Coconut.webp",
     ingredients: ["White champaca tea", "Pistachio", "Coconut", "Snowy whipped cream"],
     tags: ["nutty", "coconut"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-gardenia-iced-tea",
@@ -176,8 +195,9 @@ export const DRINKS: BobaDrink[] = [
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Gardenia-Iced-Tea.webp",
     ingredients: ["Gardenia-infused tea", "Ice"],
     tags: ["floral", "no dairy"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-premium-jasmine-iced-tea",
@@ -188,8 +208,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Premium-Jasmine-Iced-Tea.webp",
     ingredients: ["Jasmine tea", "Ice"],
     tags: ["floral", "no dairy"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "molly-jasmine-mango-smoothie",
@@ -200,8 +221,9 @@ export const DRINKS: BobaDrink[] = [
       "https://usa.mollytea.com/wp-content/uploads/2025/08/Jasmine-Mango-Smoothie-3.webp",
     ingredients: ["Jasmine tea", "Mango", "Ice"],
     tags: ["fruity", "smoothie"],
-    shop: "Molly Tea",
-    shopUrl: "https://usa.mollytea.com/product-categories/",
+    status: "current",
+    shopSlug: "molly-tea",
+    menuUrl:"https://usa.mollytea.com/product-categories/",
   },
   {
     id: "heytea-king-jasmine-guava",
@@ -213,8 +235,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/4d2ea5cf-e5e0-487f-a2c2-77bdb1fac8f5.png",
     ingredients: ["Jasmine tea", "Red guava", "Guava cloud"],
     tags: ["jasmine", "guava"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-golden-oolong-yuzu",
@@ -226,8 +249,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/fce25e65-c92e-4d70-be35-80fe731cd3f1.png",
     ingredients: ["Golden oolong tea", "Yuzu", "Dried lemon"],
     tags: ["oolong", "citrus"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-longjing-cheese-milk-tea",
@@ -239,8 +263,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/07/853b8ed2-0aa8-4251-857e-3f7f6226bfa8.png",
     ingredients: ["Longjing tea", "Roasted buckwheat", "Salted cheese cream", "Cheese cloud"],
     tags: ["nutty", "savory"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-yingde-cheese-milk-tea",
@@ -252,8 +277,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/803c4774-9508-4c70-aac8-d881b2debbbd.png",
     ingredients: ["Yingde black tea", "Salted cheese cream", "Cheese cloud"],
     tags: ["black tea", "cheese cloud"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-mochi-yingde-black-milk-tea",
@@ -265,8 +291,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/f00abbe6-a0d1-42b1-83e7-7bb72288cd3f.png",
     ingredients: ["Yingde black tea", "Cheese mochi", "Glutinous rice"],
     tags: ["mochi", "black tea"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-jasmine-milk-tea",
@@ -278,8 +305,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/08f654c1-2d26-4a08-a448-bbe8ea755cf8.png",
     ingredients: ["Jasmine tea"],
     tags: ["floral", "light"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-kale-boost-tea",
@@ -291,8 +319,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/9e06051b-d01b-4e32-83f6-e5d59b40d4d9.png",
     ingredients: ["Kale juice", "Chia seeds"],
     tags: ["healthy", "green"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-triple-supreme-matcha-latte",
@@ -304,8 +333,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/953e9288-dbe8-4a47-bc60-2bb266407540.png",
     ingredients: ["Matcha", "Cheese cloud", "Matcha mochi", "Matcha jelly"],
     tags: ["matcha", "mochi"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-coconut-mango-boom",
@@ -317,8 +347,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/a65901c6-d676-42a9-aaef-14e781fa5755.png",
     ingredients: ["Mango", "Coconut milk", "Sago", "Coconut milk jelly"],
     tags: ["tropical", "mango"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-crisp-grape-boom",
@@ -330,8 +361,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/c9b0935c-d84e-4a57-b6d4-7d331c88887e.png",
     ingredients: ["Fresh grapes", "Jasmine tea"],
     tags: ["grape", "jasmine"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "heytea-supreme-brown-sugar-bobo-milk-tea",
@@ -343,8 +375,9 @@ export const DRINKS: BobaDrink[] = [
       "https://www-test-cos-cdn.test.heytea.com/images/2026/06/a516729b-d0e0-43bc-a900-311f697ea5d4.png",
     ingredients: ["Aged tapioca", "Brown sugar", "Black tea latte"],
     tags: ["brown sugar", "bobo"],
-    shop: "HeyTea",
-    shopUrl: "https://www.heytea.com/products",
+    status: "current",
+    shopSlug: "heytea",
+    menuUrl:"https://www.heytea.com/products",
   },
   {
     id: "chagee-boya-tea-latte-jasmine-green",
@@ -356,8 +389,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251214/46854f77-5e6f-458b-a286-ca2863608e45.jpg",
     ingredients: ["Jasmine green tea"],
     tags: ["jasmine", "bestseller"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-peach-oolong-tea-latte",
@@ -369,8 +403,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/744ffb65-dba4-4a86-862e-a50607f818bd.jpg",
     ingredients: ["Oolong tea", "White peach"],
     tags: ["peach", "oolong"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-amber-oolong-tea-latte",
@@ -382,8 +417,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/bc5225b8-fd62-470c-972c-7a32e032e4fb.jpg",
     ingredients: ["Roasted oolong tea"],
     tags: ["roasted", "caramel"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-roasted-black-tea-latte",
@@ -395,8 +431,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/5a61cb39-6354-4a35-97ed-c819b97dcaa9.jpg",
     ingredients: ["Roasted black tea"],
     tags: ["smoky", "bold"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-ceylon-black-tea-latte",
@@ -408,8 +445,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/a5e77741-6f45-48d3-a3d3-c4d195a94d06.jpg",
     ingredients: ["Ceylon black tea"],
     tags: ["citrus", "honeyed"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Tea%20Lattes?autoscroll=lists",
   },
   {
     id: "chagee-jasmine-green-pure-tea",
@@ -421,8 +459,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/d9df46eb-716d-4411-a6a1-f4d7f6c581e9.jpg",
     ingredients: ["Jasmine green tea"],
     tags: ["jasmine", "no dairy"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-peach-oolong-pure-tea",
@@ -434,8 +473,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/26b8c321-10bb-4cc9-9cbd-6aa93ee25ca7.jpg",
     ingredients: ["Oolong tea", "White peach"],
     tags: ["peach", "no dairy"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-amber-oolong-pure-tea",
@@ -447,8 +487,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/5942e006-c537-42c0-9085-fc43798efcd1.jpg",
     ingredients: ["Da Hong Pao oolong tea"],
     tags: ["roasted", "no dairy"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-roasted-black-pure-tea",
@@ -460,8 +501,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/78eedb6e-254f-4d2f-996c-eaf843d6fc31.jpg",
     ingredients: ["Pinewood-smoked black tea"],
     tags: ["smoky", "no dairy"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-ceylon-black-pure-tea",
@@ -473,8 +515,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/a1bef8f1-8206-4174-8272-80f0cc20dd4c.jpg",
     ingredients: ["Ceylon black tea"],
     tags: ["citrus", "no dairy"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Pure%20Teas?autoscroll=lists",
   },
   {
     id: "chagee-matcha-latte",
@@ -486,8 +529,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/95ae5acc-a028-4c34-a468-47d29c8a21ac.webp",
     ingredients: ["Matcha"],
     tags: ["matcha", "creamy"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Matcha?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Matcha?autoscroll=lists",
   },
   {
     id: "chagee-jasmine-green-matcha-latte",
@@ -499,8 +543,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/2653b300-9d27-443b-a203-3d1fc8ff3c89.webp",
     ingredients: ["Matcha", "Jasmine green tea"],
     tags: ["matcha", "jasmine"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Matcha?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Matcha?autoscroll=lists",
   },
   {
     id: "chagee-peach-oolong-matcha-latte",
@@ -512,8 +557,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/71b2977c-92bc-4a7a-b58d-a7589adb5642.webp",
     ingredients: ["Matcha", "Peach oolong tea"],
     tags: ["matcha", "peach"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Matcha?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Matcha?autoscroll=lists",
   },
   {
     id: "chagee-jasmine-green-citrus-teafresher",
@@ -525,8 +571,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/445c3cca-3ab1-434d-84b1-4ab079e4f8ae.jpg",
     ingredients: ["Jasmine green tea", "Lemon", "Lime"],
     tags: ["citrus", "jasmine"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
   },
   {
     id: "chagee-matcha-citrus-teafresher",
@@ -538,8 +585,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/bb5fbaa2-3de5-4669-8196-6f2bffae9fe8.webp",
     ingredients: ["Matcha", "Lemon", "Lime"],
     tags: ["citrus", "matcha"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
   },
   {
     id: "chagee-peach-oolong-citrus-teafresher",
@@ -551,8 +599,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/eb53db75-42f9-40dd-9c74-f6f831bbfeeb.jpg",
     ingredients: ["Oolong tea", "White peach", "Lemon", "Lime"],
     tags: ["citrus", "peach"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
   },
   {
     id: "chagee-roasted-black-citrus-teafresher",
@@ -564,8 +613,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/232102c4-f821-4ffc-b39f-9b4a52e31c82.jpg",
     ingredients: ["Roasted black tea", "Lemon", "Lime"],
     tags: ["citrus", "bold"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Citrus%20Teafresher?autoscroll=lists",
   },
   {
     id: "chagee-daydream",
@@ -577,8 +627,9 @@ export const DRINKS: BobaDrink[] = [
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/d012aa71-e9c0-4a1d-a256-32fd2188d491.jpg",
     ingredients: ["Roasted oolong tea", "Caramel", "Ice", "Whipped cream"],
     tags: ["caramel", "blended"],
-    shop: "Chagee",
-    shopUrl: "https://www.chagee.us/product/Blended%20Teas?autoscroll=lists",
+    status: "current",
+    shopSlug: "chagee",
+    menuUrl:"https://www.chagee.us/product/Blended%20Teas?autoscroll=lists",
   },
 ];
 
@@ -591,6 +642,7 @@ export const CATEGORIES: DrinkCategory[] = [
   "Specialty",
 ];
 
-export const SHOPS: string[] = Array.from(
-  new Set(DRINKS.map((drink) => drink.shop))
-).sort();
+/** The drinks visitors should see: everything except discontinued ones. */
+export function getVisibleDrinks(drinks: BobaDrink[]): BobaDrink[] {
+  return drinks.filter((drink) => drink.status !== "discontinued");
+}
