@@ -3,6 +3,7 @@ import { useMemo, useSyncExternalStore } from "react";
 /**
  * Stand-in for next/navigation in component tests. Like Next.js, it updates
  * useSearchParams when the page calls history.pushState or replaceState.
+ * router.push only changes the address; it doesn't load the new page.
  *
  *   vi.mock("next/navigation", () => import("@/test/mock-navigation"));
  */
@@ -23,6 +24,14 @@ function subscribe(listener: () => void) {
   return () => {
     listeners.delete(listener);
   };
+}
+
+const router = {
+  push: (url: string) => window.history.pushState(null, "", url),
+};
+
+export function useRouter() {
+  return router;
 }
 
 export function useSearchParams() {

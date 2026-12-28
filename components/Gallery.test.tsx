@@ -87,6 +87,72 @@ describe("Gallery filters in the URL", () => {
   });
 });
 
+describe("Gallery actions", () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+    window.dispatchEvent(new StorageEvent("storage", { key: null }));
+  });
+
+  afterEach(cleanup);
+
+  const click = (name: string) =>
+    fireEvent.click(screen.getByRole("button", { name }));
+
+  test("the search box has a label", () => {
+    renderAt("/");
+
+    expect(screen.getByLabelText("Search drinks and shops")).toBe(searchBox());
+  });
+
+  test("saves favorites and shows only those", () => {
+    renderAt("/");
+
+    click("My favorites");
+    expect(screen.getByText(/no favorites here yet/i)).toBeDefined();
+    click("My favorites");
+
+    click(`Save ${DRINKS[0].name} to favorites`);
+    expect(window.localStorage.getItem("boba-gallery:favorites")).toBe(
+      JSON.stringify([DRINKS[0].id])
+    );
+
+    click("My favorites");
+    expect(window.location.search).toBe("?favorites=1");
+    expect(screen.getAllByRole("img")).toHaveLength(1);
+  });
+
+  test("a flavor turns on and off", () => {
+    renderAt("/");
+
+    click("Nutty");
+    expect(window.location.search).toBe("?flavor=Nutty");
+    click("Nutty");
+    expect(window.location.search).toBe("");
+  });
+
+  test("clears every filter at once", () => {
+    renderAt("/?q=nothing-matches&category=Matcha&flavor=Nutty&shop=chagee");
+
+    click("Clear filters");
+
+    expect(window.location.search).toBe("");
+    expect(searchBox().value).toBe("");
+    expect(shopHeadings()).toHaveLength(SHOPS.length);
+    expect(screen.queryByRole("button", { name: "Clear filters" })).toBeNull();
+  });
+
+  test("Surprise me opens a drink that matches the filters", () => {
+    renderAt("/?category=Matcha&shop=kung-fu-tea");
+
+    click("Surprise me");
+
+    const id = window.location.pathname.replace("/drinks/", "");
+    const drink = DRINKS.find((known) => known.id === id);
+    expect(drink?.shopSlug).toBe("kung-fu-tea");
+    expect(drink?.categories).toContain("Matcha");
+  });
+});
+
 describe("Gallery shops", () => {
   afterEach(cleanup);
 

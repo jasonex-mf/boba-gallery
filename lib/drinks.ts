@@ -12,6 +12,7 @@ export type DrinkCategory =
 export type DrinkStatus = "current" | "seasonal" | "discontinued";
 
 export interface BobaDrink {
+  /** Used in the drink's page address and saved favorites, so keep it stable. */
   id: string;
   name: string;
   categories: DrinkCategory[];
@@ -20,7 +21,7 @@ export interface BobaDrink {
   imageUrl: string;
   /** What's actually in the cup. */
   ingredients: string[];
-  /** Extra words that search can find. Not shown on the card. */
+  /** Extra words for search, flavor filters and similar drinks. Not shown. */
   tags: string[];
   /** Whether the shop's US menu currently offers it. */
   status: DrinkStatus;

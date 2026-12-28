@@ -4,7 +4,18 @@ import { useState } from "react";
 import Image from "next/image";
 
 /** A drink's photo, or a placeholder when it has none or it fails to load. */
-export function DrinkImage({ src, alt }: { src: string; alt: string }) {
+export function DrinkImage({
+  src,
+  alt,
+  sizes = "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw",
+  eager = false,
+}: {
+  src: string;
+  alt: string;
+  sizes?: string;
+  /** Load right away, for a photo at the top of the page. */
+  eager?: boolean;
+}) {
   const [failedSrc, setFailedSrc] = useState<string>();
 
   if (!src || src === failedSrc) {
@@ -21,7 +32,8 @@ export function DrinkImage({ src, alt }: { src: string; alt: string }) {
       src={src}
       alt={alt}
       fill
-      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+      sizes={sizes}
+      loading={eager ? "eager" : "lazy"}
       className="object-cover"
       // next/image retries the photo after hydration when onError is set, so
       // this also catches photos that failed before the page was interactive.

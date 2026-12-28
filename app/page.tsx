@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
 import { CATEGORIES, DRINKS, getVisibleDrinks } from "@/lib/drinks";
 import { SHOPS } from "@/lib/shops";
 import { Gallery } from "@/components/Gallery";
 import { PageShell } from "@/components/PageShell";
+
+// Search engines treat filtered addresses, such as /?q=mango, as this page.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (

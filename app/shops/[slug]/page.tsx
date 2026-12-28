@@ -27,6 +27,7 @@ export async function generateMetadata({
   return {
     title: `${shop.name} drinks | Boba Gallery`,
     description: `Browse boba drinks from ${shop.name}'s US menu.`,
+    alternates: { canonical: `/shops/${shop.slug}` },
   };
 }
 

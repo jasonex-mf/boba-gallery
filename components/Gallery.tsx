@@ -2,9 +2,10 @@
 
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { Search } from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Heart, Search, Shuffle, X } from "lucide-react";
 import type { BobaDrink, DrinkCategory } from "@/lib/drinks";
+import { useFavorites } from "@/lib/favorites";
 import {
   DEFAULT_FILTERS,
   applyFilters,
@@ -12,6 +13,8 @@ import {
   writeFilters,
   type Filters,
 } from "@/lib/filters";
+import { FLAVORS, hasFlavor } from "@/lib/flavors";
+import { rememberGallery } from "@/lib/last-gallery";
 import {
   getMenuCheckedLabel,
   getShop,
@@ -19,6 +22,7 @@ import {
   type ShopSlug,
 } from "@/lib/shops";
 import { DrinkCard } from "@/components/DrinkCard";
+import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -50,7 +54,8 @@ export function Gallery(props: GalleryProps) {
 }
 
 function UrlFilteredGallery(props: GalleryProps) {
-  const urlFilters = readFilters(useSearchParams());
+  const searchParams = useSearchParams();
+  const urlFilters = readFilters(searchParams);
   // useSearchParams updates slightly after the URL does. Keeping the search
   // text here as well stops fast typing from losing letters.
   const [query, setQuery] = useState(urlFilters.query);
@@ -61,27 +66,43 @@ function UrlFilteredGallery(props: GalleryProps) {
     return () => window.removeEventListener("popstate", restoreQuery);
   }, []);
 
+  // Lets a drink's page link back here with the same filters.
+  useEffect(rememberGallery, [searchParams]);
+
   return (
     <GalleryView
       {...props}
       filters={{
         query,
-        // An old link may name a category this page has no tab for.
+        // An old link may name a category or flavor this page doesn't offer.
         category:
           props.categories.find((known) => known === urlFilters.category) ??
           "All",
+        flavor:
+          getFlavors(props.drinks).find(
+            (known) => known === urlFilters.flavor
+          ) ?? "All",
         shop: props.singleShop ? "All" : urlFilters.shop,
+        favoritesOnly: urlFilters.favoritesOnly,
       }}
-      onFiltersChange={(changes) => {
-        if (changes.query === undefined) {
-          updateUrl("pushState", changes);
-        } else {
-          setQuery(changes.query);
-          // Typing shouldn't add a Back button step for every letter.
-          updateUrl("replaceState", changes);
-        }
+      onFiltersChange={(changes) => updateUrl("pushState", changes)}
+      onQueryChange={(newQuery) => {
+        setQuery(newQuery);
+        // Typing shouldn't add a Back button step for every letter.
+        updateUrl("replaceState", { query: newQuery });
+      }}
+      onClear={() => {
+        setQuery("");
+        updateUrl("pushState", DEFAULT_FILTERS);
       }}
     />
+  );
+}
+
+/** Only the flavors that at least one of these drinks has. */
+function getFlavors(drinks: BobaDrink[]) {
+  return FLAVORS.filter((flavor) =>
+    drinks.some((drink) => hasFlavor(drink, flavor))
   );
 }
 
@@ -119,11 +140,20 @@ function GalleryView({
   singleShop = false,
   filters,
   onFiltersChange,
+  onQueryChange,
+  onClear,
 }: GalleryProps & {
   filters: Filters;
-  onFiltersChange?: (changes: Partial<Filters>) => void;
+  onFiltersChange?: (changes: Partial<Omit<Filters, "query">>) => void;
+  onQueryChange?: (query: string) => void;
+  onClear?: () => void;
 }) {
-  const filteredDrinks = applyFilters(drinks, filters);
+  const router = useRouter();
+  const favorites = useFavorites();
+  const filteredDrinks = applyFilters(drinks, filters, favorites);
+  const isFiltered = writeFilters(new URLSearchParams(), filters).size > 0;
+  const hasNoFavorites =
+    filters.favoritesOnly && !drinks.some((drink) => favorites.has(drink.id));
 
   const shopGroups = shops
     .map((shop) => ({
@@ -132,24 +162,42 @@ function GalleryView({
     }))
     .filter((group) => group.drinks.length > 0);
 
+  function openRandomDrink() {
+    const index = Math.floor(Math.random() * filteredDrinks.length);
+    router.push(`/drinks/${filteredDrinks[index].id}`);
+  }
+
   return (
     <div className="flex w-full flex-col gap-8">
       <div className="flex flex-col items-center gap-4">
-        <div className="relative w-full max-w-md">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            type="text"
-            value={filters.query}
-            onChange={(event) =>
-              onFiltersChange?.({ query: event.target.value })
-            }
-            placeholder={
-              singleShop
-                ? "Search drinks, ingredients..."
-                : "Search drinks, ingredients, shops..."
-            }
-            className="rounded-full pl-9"
-          />
+        <div className="flex w-full max-w-md items-center gap-2">
+          <div className="relative min-w-0 flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input
+              type="text"
+              aria-label={
+                singleShop ? "Search drinks" : "Search drinks and shops"
+              }
+              value={filters.query}
+              onChange={(event) => onQueryChange?.(event.target.value)}
+              placeholder={
+                singleShop
+                  ? "Search drinks, ingredients..."
+                  : "Search drinks, ingredients, shops..."
+              }
+              className="rounded-full pl-9"
+            />
+          </div>
+          {isFiltered && (
+            <Button
+              variant="outline"
+              className="rounded-full"
+              onClick={onClear}
+            >
+              <X aria-hidden />
+              Clear filters
+            </Button>
+          )}
         </div>
 
         <Tabs
@@ -172,38 +220,89 @@ function GalleryView({
           </TabsList>
         </Tabs>
 
-        {!singleShop && (
-          <label className="flex items-center gap-2 text-sm font-medium text-foreground/80">
-            Shop
-            <Select
-              value={filters.shop}
-              onValueChange={(value) =>
-                onFiltersChange?.({ shop: value ?? "All" })
-              }
-            >
-              <SelectTrigger className="rounded-full font-medium text-foreground">
-                <SelectValue>
-                  {(value: ShopSlug | "All") =>
-                    value === "All" ? "All shops" : getShop(value).name
-                  }
-                </SelectValue>
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="All">All shops</SelectItem>
-                {shops.map((shop) => (
-                  <SelectItem key={shop.slug} value={shop.slug}>
-                    {shop.name}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </label>
-        )}
+        <div
+          role="group"
+          aria-label="Flavor"
+          className="flex flex-wrap justify-center gap-2"
+        >
+          {getFlavors(drinks).map((flavor) => {
+            const isActive = filters.flavor === flavor;
+            return (
+              <Button
+                key={flavor}
+                size="sm"
+                variant={isActive ? "default" : "outline"}
+                aria-pressed={isActive}
+                className="rounded-full"
+                onClick={() =>
+                  onFiltersChange?.({ flavor: isActive ? "All" : flavor })
+                }
+              >
+                {flavor}
+              </Button>
+            );
+          })}
+        </div>
+
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          {!singleShop && (
+            <label className="flex items-center gap-2 text-sm font-medium text-foreground/80">
+              Shop
+              <Select
+                value={filters.shop}
+                onValueChange={(value) =>
+                  onFiltersChange?.({ shop: value ?? "All" })
+                }
+              >
+                <SelectTrigger className="rounded-full font-medium text-foreground">
+                  <SelectValue>
+                    {(value: ShopSlug | "All") =>
+                      value === "All" ? "All shops" : getShop(value).name
+                    }
+                  </SelectValue>
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="All">All shops</SelectItem>
+                  {shops.map((shop) => (
+                    <SelectItem key={shop.slug} value={shop.slug}>
+                      {shop.name}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </label>
+          )}
+          <Button
+            variant={filters.favoritesOnly ? "default" : "outline"}
+            aria-pressed={filters.favoritesOnly}
+            className="rounded-full"
+            onClick={() =>
+              onFiltersChange?.({ favoritesOnly: !filters.favoritesOnly })
+            }
+          >
+            <Heart
+              aria-hidden
+              className={filters.favoritesOnly ? "fill-current" : undefined}
+            />
+            My favorites
+          </Button>
+          <Button
+            variant="outline"
+            className="rounded-full"
+            disabled={filteredDrinks.length === 0}
+            onClick={openRandomDrink}
+          >
+            <Shuffle aria-hidden />
+            Surprise me
+          </Button>
+        </div>
       </div>
 
       {shopGroups.length === 0 ? (
         <p className="text-center text-sm text-muted-foreground">
-          No drinks match that filter yet.
+          {hasNoFavorites
+            ? "No favorites here yet. Tap the heart on a drink to save it."
+            : "No drinks match that filter yet."}
         </p>
       ) : (
         <div className="flex w-full flex-col gap-12">
