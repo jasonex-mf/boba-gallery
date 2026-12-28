@@ -14,7 +14,7 @@ export default function NotFound() {
           Page not found
         </h1>
         <p className="max-w-lg text-lg font-medium leading-7 text-foreground/80">
-          We couldn&apos;t find that page or shop.
+          We couldn&apos;t find that page, shop or drink.
         </p>
         <Link
           href="/"

@@ -1,7 +1,8 @@
 # Boba Gallery
 
 A photo gallery of drinks from boba shops in the US. Browse every drink on the
-home page, or one shop at a time at `/shops/<shop>`.
+home page, one shop at a time at `/shops/<shop>`, or a single drink at
+`/drinks/<id>`. Visitors' favorites are saved in their own browser.
 
 There is no database. Shops and drinks are lists in the code, updated by hand
 from each shop's official US menu.
@@ -37,13 +38,18 @@ npm run build
 
 Copy an existing entry in `lib/drinks.ts` and change every field.
 
-- `id` must be unique.
+- `id` must be unique, using lowercase letters, numbers and hyphens. It is the
+  drink's page address and how favorites are saved, so don't change it later.
 - `shopSlug` must match a shop in `lib/shops.ts`.
+- `tags` help search, similar drinks and the flavor filters. The words behind
+  each flavor are in `lib/flavors.ts`.
 - `menuUrl` is the official page that lists the drink.
 - `imageUrl` can be `""` if there is no photo. The card then shows "Photo coming
   soon".
 - Write the description in your own words: one sentence of 50 to 90 characters
   about the flavor and what's in it.
+- Add two short sentences (80 to 160 characters) under the same `id` in
+  `lib/drink-details.ts`. They appear on the drink's own page.
 
 If the photo is on a website the gallery hasn't used before, add that website to
 `images.remotePatterns` in `next.config.ts`. Gong cha's entry allows only one
@@ -54,6 +60,12 @@ folder, so a photo from another folder on that website needs its own entry.
 Add the shop to `lib/shops.ts`, then add at least one of its drinks. Set
 `lastVerified` once you have checked them against the shop's menu; `npm test`
 fails without it. The shop's page and filter appear automatically.
+
+## Site address
+
+Link previews and `/sitemap.xml` need the site's public address. On Vercel the
+production domain is used automatically. Anywhere else, set `SITE_URL`, such as
+`https://example.com`, when you build.
 
 ## Find broken links
 

@@ -1,4 +1,5 @@
 import { describe, expect, test } from "vitest";
+import { DRINK_DETAILS } from "@/lib/drink-details";
 import { DRINKS, getVisibleDrinks } from "@/lib/drinks";
 import { SHOPS, getShopDrinks } from "@/lib/shops";
 import nextConfig from "@/next.config";
@@ -13,6 +14,12 @@ describe("drink catalog", () => {
     const duplicates = ids.filter((id, index) => ids.indexOf(id) !== index);
 
     expect(duplicates).toEqual([]);
+  });
+
+  test("drink ids are safe to use in a URL", () => {
+    for (const { id } of DRINKS) {
+      expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+    }
   });
 
   test("every photo uses an allowed image host", () => {
@@ -41,6 +48,17 @@ describe("drink catalog", () => {
     const wrongLength = DRINKS.filter(
       ({ description }) => description.length < 50 || description.length > 90
     ).map((drink) => drink.id);
+
+    expect(wrongLength).toEqual([]);
+  });
+
+  test("every drink has short extra text for its own page", () => {
+    expect(Object.keys(DRINK_DETAILS).sort()).toEqual(
+      DRINKS.map((drink) => drink.id).sort()
+    );
+    const wrongLength = Object.entries(DRINK_DETAILS)
+      .filter(([, text]) => text.length < 80 || text.length > 160)
+      .map(([id]) => id);
 
     expect(wrongLength).toEqual([]);
   });

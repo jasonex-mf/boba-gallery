@@ -1,26 +1,35 @@
 import { CATEGORIES, type BobaDrink, type DrinkCategory } from "@/lib/drinks";
+import { FLAVORS, hasFlavor, type Flavor } from "@/lib/flavors";
 import { SHOPS, getShop, type ShopSlug } from "@/lib/shops";
 
 export interface Filters {
   category: DrinkCategory | "All";
   shop: ShopSlug | "All";
+  flavor: Flavor | "All";
+  /** Show only the visitor's favorite drinks. */
+  favoritesOnly: boolean;
   query: string;
 }
 
 export const DEFAULT_FILTERS: Filters = {
   category: "All",
   shop: "All",
+  flavor: "All",
+  favoritesOnly: false,
   query: "",
 };
 
-/** Reads filters from the URL. Unknown categories and shops become "All". */
+/** Reads filters from the URL. Unknown categories, shops and flavors become "All". */
 export function readFilters(params: Pick<URLSearchParams, "get">): Filters {
   const category = params.get("category");
   const shop = params.get("shop");
+  const flavor = params.get("flavor");
 
   return {
     category: CATEGORIES.find((known) => known === category) ?? "All",
     shop: SHOPS.find((known) => known.slug === shop)?.slug ?? "All",
+    flavor: FLAVORS.find((known) => known === flavor) ?? "All",
+    favoritesOnly: params.get("favorites") === "1",
     query: params.get("q") ?? "",
   };
 }
@@ -34,6 +43,8 @@ export function writeFilters(
   const values = {
     category: filters.category === "All" ? "" : filters.category,
     shop: filters.shop === "All" ? "" : filters.shop,
+    flavor: filters.flavor === "All" ? "" : filters.flavor,
+    favorites: filters.favoritesOnly ? "1" : "",
     q: filters.query.trim(),
   };
 
@@ -56,11 +67,13 @@ function normalizeText(text: string): string {
     .replace(/[\u2018\u2019]/g, "'");
 }
 
+/** A search finds drinks that contain every word, in any order. */
 export function applyFilters(
   drinks: BobaDrink[],
-  { category, shop, query }: Filters
+  { category, shop, flavor, favoritesOnly, query }: Filters,
+  favorites: ReadonlySet<string> = new Set()
 ): BobaDrink[] {
-  const normalizedQuery = normalizeText(query);
+  const words = normalizeText(query).split(" ");
 
   return drinks.filter((drink) => {
     if (category !== "All" && !drink.categories.includes(category)) {
@@ -69,13 +82,21 @@ export function applyFilters(
     if (shop !== "All" && drink.shopSlug !== shop) {
       return false;
     }
-    const searchableText = [
-      drink.name,
-      drink.description,
-      getShop(drink.shopSlug).name,
-      ...drink.ingredients,
-      ...drink.tags,
-    ].join(" ");
-    return normalizeText(searchableText).includes(normalizedQuery);
+    if (flavor !== "All" && !hasFlavor(drink, flavor)) {
+      return false;
+    }
+    if (favoritesOnly && !favorites.has(drink.id)) {
+      return false;
+    }
+    const searchableText = normalizeText(
+      [
+        drink.name,
+        drink.description,
+        getShop(drink.shopSlug).name,
+        ...drink.ingredients,
+        ...drink.tags,
+      ].join(" ")
+    );
+    return words.every((word) => searchableText.includes(word));
   });
 }
