@@ -2,7 +2,6 @@ import type { ShopSlug } from "@/lib/shops";
 
 export type DrinkCategory =
   | "Milk Tea"
-  | "Latte"
   | "Fruit Tea"
   | "Pure Tea"
   | "Matcha"
@@ -421,7 +420,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-boya-tea-latte-jasmine-green",
     name: "BOYA Tea Latte (Jasmine Green)",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "The shop's bestseller: fragrant jasmine green tea with silky, smooth milk.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251214/46854f77-5e6f-458b-a286-ca2863608e45.jpg",
@@ -434,7 +433,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-peach-oolong-tea-latte",
     name: "Peach Oolong Tea Latte",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "Floral oolong and juicy white peach with milk, fruity with a light roast.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/744ffb65-dba4-4a86-862e-a50607f818bd.jpg",
@@ -447,7 +446,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-amber-oolong-tea-latte",
     name: "Amber Oolong Tea Latte",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "Roasted oolong with milk, full of toasty caramel and nutty flavor.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/bc5225b8-fd62-470c-972c-7a32e032e4fb.jpg",
@@ -460,7 +459,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-roasted-black-tea-latte",
     name: "Roasted Black Tea Latte",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "Full-bodied black tea with milk, smoky up front and chocolatey underneath.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/5a61cb39-6354-4a35-97ed-c819b97dcaa9.jpg",
@@ -473,7 +472,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-ceylon-black-tea-latte",
     name: "Ceylon Black Tea Latte",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "Sri Lankan black tea with milk, showing hints of citrus, fruit, and honey.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/a5e77741-6f45-48d3-a3d3-c4d195a94d06.jpg",
@@ -759,7 +758,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "happy-lemon-green-tea-with-salted-cheese",
     name: "Green Tea with Salted Cheese",
-    categories: ["Specialty"],
+    categories: ["Milk Tea", "Specialty"],
     description: "Light green tea under a creamy, savory layer of salted cheese.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg3vDFzwYo_NPz0wMw-wI45AM.png.webp",
@@ -772,7 +771,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "happy-lemon-black-tea-with-salted-cheese",
     name: "Black Tea with Salted Cheese",
-    categories: ["Specialty"],
+    categories: ["Milk Tea", "Specialty"],
     description: "Bold black tea topped with creamy salted cheese, both sweet and savory.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/2/8/ABUIABACGAAgi9-GzwYo2vSA8AUwiA44iA4.jpg.webp",
@@ -1098,7 +1097,6 @@ export const DRINKS: BobaDrink[] = [
 
 export const CATEGORIES: DrinkCategory[] = [
   "Milk Tea",
-  "Latte",
   "Fruit Tea",
   "Pure Tea",
   "Matcha",

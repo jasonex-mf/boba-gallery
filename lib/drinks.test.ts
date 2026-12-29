@@ -73,6 +73,16 @@ describe("drink catalog", () => {
     expect(misplaced).toEqual([]);
   });
 
+  test("tea lattes and cheese-topped teas are listed under Milk Tea", () => {
+    const misplaced = DRINKS.filter(
+      ({ name, categories }) =>
+        /\btea latte\b|salted cheese/i.test(name) &&
+        !categories.includes("Milk Tea")
+    ).map((drink) => drink.id);
+
+    expect(misplaced).toEqual([]);
+  });
+
   test("no photo comes from a shop's test server", () => {
     const fromTestServer = DRINKS.filter(
       (drink) =>

@@ -16,7 +16,7 @@ test("puts the closest drinks first and skips unrelated ones", () => {
   const unrelated = {
     ...distant,
     id: "unrelated",
-    categories: ["Latte" as const],
+    categories: ["Milk Tea" as const],
   };
 
   expect(
