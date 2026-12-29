@@ -31,7 +31,7 @@ describe("home page", () => {
 
   test("shows the title and a photo for every visible drink", () => {
     expect(
-      screen.getByRole("heading", { level: 1, name: "Boba Gallery" })
+      screen.getByRole("heading", { level: 1, name: "Boba Finder" })
     ).toBeDefined();
     expect(screen.getAllByRole("img")).toHaveLength(
       DRINKS.filter(

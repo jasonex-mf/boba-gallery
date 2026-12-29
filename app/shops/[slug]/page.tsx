@@ -25,7 +25,7 @@ export async function generateMetadata({
   if (!shop) notFound();
 
   return {
-    title: `${shop.name} drinks | Boba Gallery`,
+    title: `${shop.name} drinks | Boba Finder`,
     description: `Browse boba drinks from ${shop.name}'s US menu.`,
     alternates: { canonical: `/shops/${shop.slug}` },
   };

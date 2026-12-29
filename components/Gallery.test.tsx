@@ -38,7 +38,9 @@ describe("Gallery filters in the URL", () => {
     expect(
       screen.getByRole("tab", { name: "Matcha" }).getAttribute("aria-selected")
     ).toBe("true");
-    expect(screen.getByRole("combobox").textContent).toContain("Molly Tea");
+    expect(
+      screen.getByRole("combobox", { name: "Shop" }).textContent
+    ).toContain("Molly Tea");
     expect(shopHeadings()).toEqual(["Molly Tea"]);
     expect(screen.getAllByRole("img")).toHaveLength(1);
   });
@@ -121,12 +123,21 @@ describe("Gallery actions", () => {
     expect(screen.getAllByRole("img")).toHaveLength(1);
   });
 
-  test("a flavor turns on and off", () => {
+  test("a flavor can be chosen and reset from its dropdown", async () => {
     renderAt("/");
+    const flavorSelect = () => screen.getByRole("combobox", { name: "Flavor" });
+    const choose = async (name: string) => {
+      fireEvent.click(flavorSelect());
+      const option = await screen.findByRole("option", { name });
+      fireEvent.pointerDown(option, { pointerType: "mouse" });
+      fireEvent.click(option);
+    };
 
-    click("Nutty");
+    await choose("Nutty");
     expect(window.location.search).toBe("?flavor=Nutty");
-    click("Nutty");
+    expect(flavorSelect().textContent).toContain("Nutty");
+
+    await choose("All flavors");
     expect(window.location.search).toBe("");
   });
 
@@ -193,7 +204,7 @@ describe("Gallery shops", () => {
       />
     );
 
-    expect(screen.queryByRole("combobox")).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Shop" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Chagee" })).toBeNull();
     for (const drink of chageeDrinks) {
       expect(screen.getByRole("heading", { name: drink.name })).toBeDefined();
