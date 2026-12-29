@@ -32,13 +32,13 @@ export async function generateMetadata({
   if (!drink) notFound();
 
   return {
-    title: `${drink.name} from ${getShop(drink.shopSlug).name} | Boba Gallery`,
+    title: `${drink.name} from ${getShop(drink.shopSlug).name} | Boba Finder`,
     description: drink.description,
     alternates: { canonical: `/drinks/${drink.id}` },
     // Without a photo, the page keeps the site's own preview image.
     ...(drink.imageUrl && {
       openGraph: {
-        siteName: "Boba Gallery",
+        siteName: "Boba Finder",
         type: "website",
         images: [{ url: drink.imageUrl, alt: drink.name }],
       },

@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Boba Gallery: drinks from boba shops across the US";
+export const alt = "Boba Finder: drinks from boba shops across the US";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,7 +31,7 @@ export default function OpenGraphImage() {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", width: 680 }}>
-          <div style={{ fontSize: 104 }}>Boba Gallery</div>
+          <div style={{ fontSize: 104 }}>Boba Finder</div>
           <div style={{ fontSize: 40, marginTop: 20, color: "#6d4a31" }}>
             Milk teas, fruit teas, and more from boba shops across the US
           </div>

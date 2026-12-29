@@ -1,4 +1,4 @@
-# Boba Gallery
+# Boba Finder
 
 A photo gallery of drinks from boba shops in the US. Browse every drink on the
 home page, one shop at a time at `/shops/<shop>`, or a single drink at

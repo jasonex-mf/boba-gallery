@@ -16,10 +16,10 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
-  title: "Boba Gallery",
+  title: "Boba Finder",
   description:
     "Browse milk teas, fruit teas, and specialty drinks from boba shops in the US.",
-  openGraph: { siteName: "Boba Gallery", type: "website" },
+  openGraph: { siteName: "Boba Finder", type: "website" },
   twitter: { card: "summary_large_image" },
 };
 

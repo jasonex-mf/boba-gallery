@@ -182,8 +182,8 @@ function GalleryView({
               onChange={(event) => onQueryChange?.(event.target.value)}
               placeholder={
                 singleShop
-                  ? "Search drinks, ingredients..."
-                  : "Search drinks, ingredients, shops..."
+                  ? "Search drinks, flavors..."
+                  : "Search drinks, flavors, shops..."
               }
               className="rounded-full pl-9"
             />
@@ -220,57 +220,59 @@ function GalleryView({
           </TabsList>
         </Tabs>
 
-        <div
-          role="group"
-          aria-label="Flavor"
-          className="flex flex-wrap justify-center gap-2"
-        >
-          {getFlavors(drinks).map((flavor) => {
-            const isActive = filters.flavor === flavor;
-            return (
-              <Button
-                key={flavor}
-                size="sm"
-                variant={isActive ? "default" : "outline"}
-                aria-pressed={isActive}
-                className="rounded-full"
-                onClick={() =>
-                  onFiltersChange?.({ flavor: isActive ? "All" : flavor })
-                }
-              >
-                {flavor}
-              </Button>
-            );
-          })}
-        </div>
-
         <div className="flex flex-wrap items-center justify-center gap-3">
-          {!singleShop && (
-            <label className="flex items-center gap-2 text-sm font-medium text-foreground/80">
-              Shop
-              <Select
-                value={filters.shop}
-                onValueChange={(value) =>
-                  onFiltersChange?.({ shop: value ?? "All" })
+          <Select
+            value={filters.flavor}
+            onValueChange={(value) =>
+              onFiltersChange?.({ flavor: value ?? "All" })
+            }
+          >
+            <SelectTrigger
+              aria-label="Flavor"
+              className="rounded-full font-medium text-foreground"
+            >
+              <SelectValue>
+                {(value: Filters["flavor"]) =>
+                  value === "All" ? "All flavors" : value
                 }
+              </SelectValue>
+            </SelectTrigger>
+            {/* Some flavor names are wider than the closed dropdown. */}
+            <SelectContent className="w-auto">
+              <SelectItem value="All">All flavors</SelectItem>
+              {getFlavors(drinks).map((flavor) => (
+                <SelectItem key={flavor} value={flavor}>
+                  {flavor}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {!singleShop && (
+            <Select
+              value={filters.shop}
+              onValueChange={(value) =>
+                onFiltersChange?.({ shop: value ?? "All" })
+              }
+            >
+              <SelectTrigger
+                aria-label="Shop"
+                className="rounded-full font-medium text-foreground"
               >
-                <SelectTrigger className="rounded-full font-medium text-foreground">
-                  <SelectValue>
-                    {(value: ShopSlug | "All") =>
-                      value === "All" ? "All shops" : getShop(value).name
-                    }
-                  </SelectValue>
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="All">All shops</SelectItem>
-                  {shops.map((shop) => (
-                    <SelectItem key={shop.slug} value={shop.slug}>
-                      {shop.name}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </label>
+                <SelectValue>
+                  {(value: ShopSlug | "All") =>
+                    value === "All" ? "All shops" : getShop(value).name
+                  }
+                </SelectValue>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="All">All shops</SelectItem>
+                {shops.map((shop) => (
+                  <SelectItem key={shop.slug} value={shop.slug}>
+                    {shop.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           )}
           <Button
             variant={filters.favoritesOnly ? "default" : "outline"}
