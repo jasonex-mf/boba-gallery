@@ -2,7 +2,6 @@ import type { ShopSlug } from "@/lib/shops";
 
 export type DrinkCategory =
   | "Milk Tea"
-  | "Latte"
   | "Fruit Tea"
   | "Pure Tea"
   | "Matcha"
@@ -90,7 +89,7 @@ export const DRINKS: BobaDrink[] = [
     categories: ["Milk Tea"],
     description: "Rich Dan Cong oolong under a layer of whipped cream, like a tea dessert.",
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-DanCong.png",
-    ingredients: ["Dan Cong oolong tea", "Snowy whipped cream"],
+    ingredients: ["Dan Cong oolong tea", "Snowy whipped cream", "Crushed pecans"],
     tags: ["oolong", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
@@ -102,7 +101,7 @@ export const DRINKS: BobaDrink[] = [
     categories: ["Milk Tea"],
     description: "Floral gardenia tea topped with whipped cream that melts in as you sip.",
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Gardenia.png",
-    ingredients: ["Gardenia-infused tea", "Snowy whipped cream"],
+    ingredients: ["Gardenia-infused tea", "Snowy whipped cream", "Crushed pecans"],
     tags: ["floral", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
@@ -114,7 +113,7 @@ export const DRINKS: BobaDrink[] = [
     categories: ["Milk Tea"],
     description: "Bright jasmine tea balanced by a sweet, airy layer of whipped cream.",
     imageUrl: "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Jasmine.png",
-    ingredients: ["Jasmine tea", "Snowy whipped cream"],
+    ingredients: ["Jasmine tea", "Snowy whipped cream", "Crushed pecans"],
     tags: ["floral", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
@@ -127,7 +126,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Fruity, fragrant peach oolong finished with a soft whipped cream top.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Snowy-Peach-Oolong-1.png",
-    ingredients: ["Peach oolong tea", "Snowy whipped cream"],
+    ingredients: ["Peach oolong tea", "Snowy whipped cream", "Crushed pecans"],
     tags: ["peach", "whipped cream"],
     status: "current",
     shopSlug: "molly-tea",
@@ -162,11 +161,11 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "molly-pistachio-jasmine-coconut",
     name: "Pistachio Jasmine Coconut",
-    categories: ["Milk Tea"],
-    description: "Jasmine tea with nutty pistachio, creamy coconut, and whipped cream on top.",
+    categories: ["Specialty"],
+    description: "Jasmine tea and coconut water with nutty pistachio cheese, floral and smooth.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Pistachio-Jasmine-Coconut.webp",
-    ingredients: ["Jasmine tea", "Pistachio", "Coconut", "Snowy whipped cream"],
+    ingredients: ["Jasmine tea", "Coconut water", "Pistachio cheese"],
     tags: ["nutty", "coconut"],
     status: "current",
     shopSlug: "molly-tea",
@@ -175,11 +174,11 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "molly-pistachio-white-champaca-coconut",
     name: "Pistachio White Champaca Coconut",
-    categories: ["Milk Tea"],
-    description: "White champaca tea with pistachio and coconut: floral, nutty, and creamy.",
+    categories: ["Specialty"],
+    description: "White champaca tea with coconut water and pistachio cheese, floral and nutty.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Pistachio-White-Champaca-Coconut.webp",
-    ingredients: ["White champaca tea", "Pistachio", "Coconut", "Snowy whipped cream"],
+    ingredients: ["White champaca tea", "Coconut water", "Pistachio cheese"],
     tags: ["nutty", "coconut"],
     status: "current",
     shopSlug: "molly-tea",
@@ -421,7 +420,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-boya-tea-latte-jasmine-green",
     name: "BOYA Tea Latte (Jasmine Green)",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "The shop's bestseller: fragrant jasmine green tea with silky, smooth milk.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251214/46854f77-5e6f-458b-a286-ca2863608e45.jpg",
@@ -434,7 +433,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-peach-oolong-tea-latte",
     name: "Peach Oolong Tea Latte",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "Floral oolong and juicy white peach with milk, fruity with a light roast.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/744ffb65-dba4-4a86-862e-a50607f818bd.jpg",
@@ -447,7 +446,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-amber-oolong-tea-latte",
     name: "Amber Oolong Tea Latte",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "Roasted oolong with milk, full of toasty caramel and nutty flavor.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/bc5225b8-fd62-470c-972c-7a32e032e4fb.jpg",
@@ -460,7 +459,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-roasted-black-tea-latte",
     name: "Roasted Black Tea Latte",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "Full-bodied black tea with milk, smoky up front and chocolatey underneath.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/5a61cb39-6354-4a35-97ed-c819b97dcaa9.jpg",
@@ -473,7 +472,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "chagee-ceylon-black-tea-latte",
     name: "Ceylon Black Tea Latte",
-    categories: ["Latte"],
+    categories: ["Milk Tea"],
     description: "Sri Lankan black tea with milk, showing hints of citrus, fruit, and honey.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251204/a5e77741-6f45-48d3-a3d3-c4d195a94d06.jpg",
@@ -759,7 +758,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "happy-lemon-green-tea-with-salted-cheese",
     name: "Green Tea with Salted Cheese",
-    categories: ["Specialty"],
+    categories: ["Milk Tea", "Specialty"],
     description: "Light green tea under a creamy, savory layer of salted cheese.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/4/8/ABUIABAEGAAg3vDFzwYo_NPz0wMw-wI45AM.png.webp",
@@ -772,7 +771,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "happy-lemon-black-tea-with-salted-cheese",
     name: "Black Tea with Salted Cheese",
-    categories: ["Specialty"],
+    categories: ["Milk Tea", "Specialty"],
     description: "Bold black tea topped with creamy salted cheese, both sweet and savory.",
     imageUrl:
       "https://32221013.s21i.faiusr.com/2/8/ABUIABACGAAgi9-GzwYo2vSA8AUwiA44iA4.jpg.webp",
@@ -1098,7 +1097,6 @@ export const DRINKS: BobaDrink[] = [
 
 export const CATEGORIES: DrinkCategory[] = [
   "Milk Tea",
-  "Latte",
   "Fruit Tea",
   "Pure Tea",
   "Matcha",

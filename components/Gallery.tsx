@@ -21,6 +21,7 @@ import {
   type Shop,
   type ShopSlug,
 } from "@/lib/shops";
+import { cn } from "@/lib/utils";
 import { DrinkCard } from "@/components/DrinkCard";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -103,6 +104,16 @@ function UrlFilteredGallery(props: GalleryProps) {
 function getFlavors(drinks: BobaDrink[]) {
   return FLAVORS.filter((flavor) =>
     drinks.some((drink) => hasFlavor(drink, flavor))
+  );
+}
+
+/** Makes a dropdown match the buttons beside it, dark when its filter is on. */
+function getDropdownStyle(isOn: boolean) {
+  return cn(
+    "rounded-full font-medium",
+    isOn
+      ? "border-transparent bg-primary text-primary-foreground hover:bg-primary/80 dark:bg-primary dark:hover:bg-primary/80 [&_svg]:text-primary-foreground"
+      : "border-border bg-background text-foreground hover:bg-muted dark:border-input"
   );
 }
 
@@ -229,7 +240,7 @@ function GalleryView({
           >
             <SelectTrigger
               aria-label="Flavor"
-              className="rounded-full font-medium text-foreground"
+              className={getDropdownStyle(filters.flavor !== "All")}
             >
               <SelectValue>
                 {(value: Filters["flavor"]) =>
@@ -256,7 +267,7 @@ function GalleryView({
             >
               <SelectTrigger
                 aria-label="Shop"
-                className="rounded-full font-medium text-foreground"
+                className={getDropdownStyle(filters.shop !== "All")}
               >
                 <SelectValue>
                   {(value: ShopSlug | "All") =>

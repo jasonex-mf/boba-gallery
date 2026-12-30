@@ -141,6 +141,20 @@ describe("Gallery actions", () => {
     expect(window.location.search).toBe("");
   });
 
+  test("only dropdowns with a choice made are highlighted", () => {
+    renderAt("/?flavor=Nutty");
+    const isHighlighted = (name: string) =>
+      screen
+        .getByRole("combobox", { name })
+        .classList.contains("bg-primary");
+
+    expect(isHighlighted("Flavor")).toBe(true);
+    expect(isHighlighted("Shop")).toBe(false);
+
+    click("Clear filters");
+    expect(isHighlighted("Flavor")).toBe(false);
+  });
+
   test("clears every filter at once", () => {
     renderAt("/?q=nothing-matches&category=Matcha&flavor=Nutty&shop=chagee");
 

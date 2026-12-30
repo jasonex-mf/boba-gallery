@@ -29,7 +29,7 @@ export const DRINK_DETAILS: Record<string, string> = {
   "molly-premium-jasmine-matcha":
     "Two green teas in one cup: one bold and grassy, one light and floral. The cream ties them together and takes off any bitterness.",
   "molly-pistachio-jasmine-coconut":
-    "Rich and nutty first, with the jasmine coming through at the end. This one is filling, so think of it as dessert.",
+    "The pistachio comes first, and the jasmine comes through at the end. Try it if you like nutty drinks but want a change from milk tea.",
   "molly-pistachio-white-champaca-coconut":
     "The softer floral tea lets the pistachio and coconut take the lead. Choose it over the jasmine version for a mellower cup.",
   "molly-gardenia-iced-tea":
