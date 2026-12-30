@@ -38,7 +38,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Fragrant double-petal jasmine tea softened with milk for a light, floral cup.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/Premium-Jasmine-Milk-Tea.png",
-    ingredients: ["Jasmine tea", "Sugar"],
+    ingredients: ["Jasmine tea", "Milk", "Sugar"],
     tags: ["floral", "fragrant"],
     status: "current",
     shopSlug: "molly-tea",
@@ -64,7 +64,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Mengding mountain tea with a soft orchid scent, mellowed with milk.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/07/White-Champaca-Milk-Tea.png",
-    ingredients: ["Mengding mountain tea", "White champaca flower"],
+    ingredients: ["Mengding mountain tea", "White champaca flower", "Milk"],
     tags: ["floral", "mountain tea"],
     status: "current",
     shopSlug: "molly-tea",
@@ -216,7 +216,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Ripe mango blended with jasmine tea into a thick, fruity, floral smoothie.",
     imageUrl:
       "https://usa.mollytea.com/wp-content/uploads/2025/08/Jasmine-Mango-Smoothie-3.webp",
-    ingredients: ["Jasmine tea", "Mango", "Ice"],
+    ingredients: ["Jasmine tea", "Mango", "Grapefruit", "Coconut milk", "Ice"],
     tags: ["fruity", "smoothie"],
     status: "current",
     shopSlug: "molly-tea",
@@ -424,7 +424,7 @@ export const DRINKS: BobaDrink[] = [
     description: "The shop's bestseller: fragrant jasmine green tea with silky, smooth milk.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20251214/46854f77-5e6f-458b-a286-ca2863608e45.jpg",
-    ingredients: ["Jasmine green tea"],
+    ingredients: ["Jasmine green tea", "Milk"],
     tags: ["jasmine", "bestseller"],
     status: "current",
     shopSlug: "chagee",
@@ -463,7 +463,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Full-bodied black tea with milk, smoky up front and chocolatey underneath.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260317/5a61cb39-6354-4a35-97ed-c819b97dcaa9.jpg",
-    ingredients: ["Roasted black tea"],
+    ingredients: ["Roasted black tea", "Milk"],
     tags: ["smoky", "bold"],
     status: "current",
     shopSlug: "chagee",
@@ -554,7 +554,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Earthy matcha with your choice of whole or oat milk, smooth and creamy.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/95ae5acc-a028-4c34-a468-47d29c8a21ac.webp",
-    ingredients: ["Matcha"],
+    ingredients: ["Matcha", "Whole or oat milk"],
     tags: ["matcha", "creamy"],
     status: "current",
     shopSlug: "chagee",
@@ -567,7 +567,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Vibrant matcha and jasmine green tea with milk, creamy with a floral lift.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/2653b300-9d27-443b-a203-3d1fc8ff3c89.webp",
-    ingredients: ["Matcha", "Jasmine green tea"],
+    ingredients: ["Matcha", "Jasmine green tea", "Whole or oat milk"],
     tags: ["matcha", "jasmine"],
     status: "current",
     shopSlug: "chagee",
@@ -580,7 +580,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Matcha and peach oolong with milk, smooth with a bright peach flavor.",
     imageUrl:
       "https://prod-us-web.s3.us-west-1.amazonaws.com/uploads/20260722/71b2977c-92bc-4a7a-b58d-a7589adb5642.webp",
-    ingredients: ["Matcha", "Peach oolong tea"],
+    ingredients: ["Matcha", "Peach oolong tea", "Whole or oat milk"],
     tags: ["matcha", "peach"],
     status: "current",
     shopSlug: "chagee",
