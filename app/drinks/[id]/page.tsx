@@ -136,6 +136,9 @@ export default async function DrinkPage({ params }: PageProps<"/drinks/[id]">) {
                 </li>
               ))}
             </ul>
+            <p className="text-sm text-foreground/70">
+              Main ingredients only. Ask the shop about allergens.
+            </p>
           </div>
 
           <a
