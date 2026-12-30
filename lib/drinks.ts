@@ -281,7 +281,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Jasmine tea blended with red guava and milk under a fluffy guava cloud.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/06/4d2ea5cf-e5e0-487f-a2c2-77bdb1fac8f5.png",
-    ingredients: ["Jasmine tea", "Red guava", "Guava cloud"],
+    ingredients: ["Jasmine tea", "Red guava", "Milk", "Guava cloud"],
     tags: ["jasmine", "guava"],
     status: "current",
     shopSlug: "heytea",
@@ -346,7 +346,7 @@ export const DRINKS: BobaDrink[] = [
     description: "Light jasmine tea made with real milk, fresh and floral with a soft finish.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/eae33770-ff7e-46ad-9abb-2dd859f79271.webp",
-    ingredients: ["Jasmine tea"],
+    ingredients: ["Jasmine tea", "Milk"],
     tags: ["floral", "light"],
     status: "current",
     shopSlug: "heytea",
@@ -355,7 +355,7 @@ export const DRINKS: BobaDrink[] = [
   {
     id: "heytea-kale-boost-tea",
     name: "Kale Boost Tea",
-    categories: ["Fruit Tea"],
+    categories: ["Specialty"],
     description: "Fresh-pressed kale with chia seeds, a light and refreshing green drink.",
     imageUrl:
       "https://www-cos-cdn.heytea.com/images/2026/08/97b258a2-d3ce-4b1a-a3c3-aaa2cc4306d3.webp",
